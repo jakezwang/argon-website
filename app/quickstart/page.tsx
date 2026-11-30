@@ -96,6 +96,17 @@ export default function Quickstart() {
         </p>
         <QuickStartCommand showSdk={false} />
         <p>
+          For an upgrade, stop the Argon processes sharing your metadata
+          database, update them together, then restart them. Read the{" "}
+          <a
+            className="prose-link"
+            href={`https://github.com/argon-lab/argon/blob/v${product.version}/CHANGELOG.md`}
+          >
+            upgrade notes
+          </a>
+          .
+        </p>
+        <p>
           npm 12 blocks package install scripts by default; the flag makes an
           exception for <code>argonctl</code>, whose installer checks the binary
           against the SHA-256 published with the package.
