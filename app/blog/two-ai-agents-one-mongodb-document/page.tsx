@@ -304,6 +304,17 @@ argon.undo(
         not cancel the planner&apos;s merge.
       </p>
       <p>
+        <em>
+          Update, December 2, 2026: from Argon 2.13.0,{" "}
+          <code>argon undo --merge &lt;plan-id&gt;</code> selects a
+          merge&apos;s writes by its plan ID instead of by LSN range. See{" "}
+          <a href="/blog/undo-ai-agent-merge-mongodb">
+            undoing one merge after later writes
+          </a>
+          .
+        </em>
+      </p>
+      <p>
         Undo needs the complete, retained history and the document images for
         the selected writes. Missing images or conflicting later edits can
         prevent it from proceeding. In this example, those conditions are

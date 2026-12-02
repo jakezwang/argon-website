@@ -12,6 +12,16 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "undo-ai-agent-merge-mongodb",
+    title: "Undo One AI Agent's Merge in MongoDB Without Losing Later Writes",
+    description:
+      "An agent's change was approved and merged, then other writes landed. argon undo --merge reverts that one merge and skips documents changed since. A run on Argon 2.13.2, with its limits.",
+    date: "2026-12-02",
+    updated: "2026-12-02",
+    tags: ["MongoDB", "AI Agents", "Undo"],
+    readingMinutes: 8,
+  },
+  {
     slug: "mongodb-atlas-sandbox-review-write-back",
     title: "MongoDB Atlas Sandboxes for AI Agents: Argon Now Supports Free M0 and M10",
     description:
@@ -110,7 +120,7 @@ export const posts: Post[] = [
     description:
       "A Python walkthrough of database branches, merge conflicts, and undo, using one order and two competing price changes.",
     date: "2026-09-08",
-    updated: "2026-11-21",
+    updated: "2026-12-02",
     tags: ["AI Agents", "MongoDB", "Data Review"],
     readingMinutes: 7,
   },

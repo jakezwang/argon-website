@@ -189,6 +189,7 @@ export const features = [
     ],
     points: [
       "The undo is recorded in history like any other change.",
+      "argon undo --merge <plan-id> reverts the documents one applied merge changed and skips any changed since.",
       "An actor label belongs to a branch, so give each agent its own.",
     ],
   },
