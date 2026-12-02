@@ -1,22 +1,5 @@
 [
   {
-    "login": "dajiaohuang",
-    "name": "Wu Shuwen",
-    "url": "https://github.com/dajiaohuang",
-    "avatar": "/contributors/dajiaohuang.jpg",
-    "firstMergedAt": "2026-11-02",
-    "contributions": [
-      {
-        "repository": "argon-lab/argon",
-        "number": 60,
-        "title": "fix: reject non-positive sandbox TTL extensions",
-        "url": "https://github.com/argon-lab/argon/pull/60",
-        "mergedAt": "2026-11-02",
-        "release": "v2.1.4"
-      }
-    ]
-  },
-  {
     "login": "MichielMAnalytics",
     "name": "Michiel Voortman",
     "url": "https://github.com/MichielMAnalytics",
@@ -62,7 +45,7 @@
         "title": "feat(cli): add -o json to migrate-wal",
         "url": "https://github.com/argon-lab/argon/pull/201",
         "mergedAt": "2026-11-22",
-        "release": null
+        "release": "v2.13.0"
       }
     ]
   },
@@ -84,19 +67,36 @@
     ]
   },
   {
-    "login": "DeviousCardi",
-    "name": "DeviousCardi",
-    "url": "https://github.com/DeviousCardi",
-    "avatar": "/contributors/DeviousCardi.png",
-    "firstMergedAt": "2026-11-19",
+    "login": "arpitgoswami",
+    "name": "Arpit Goswami",
+    "url": "https://github.com/arpitgoswami",
+    "avatar": "/contributors/arpitgoswami.jpg",
+    "firstMergedAt": "2026-12-02",
     "contributions": [
       {
         "repository": "argon-lab/argon",
-        "number": 149,
-        "title": "Make doctor check the operationTime that checkout depends on",
-        "url": "https://github.com/argon-lab/argon/pull/149",
-        "mergedAt": "2026-11-19",
-        "release": "v2.8.1"
+        "number": 239,
+        "title": "Describe sharded sources as unsupported, not untested",
+        "url": "https://github.com/argon-lab/argon/pull/239",
+        "mergedAt": "2026-12-02",
+        "release": null
+      }
+    ]
+  },
+  {
+    "login": "isyanpcr",
+    "name": "Muhammad Isyan Maulana",
+    "url": "https://github.com/isyanpcr",
+    "avatar": "/contributors/isyanpcr.png",
+    "firstMergedAt": "2026-12-02",
+    "contributions": [
+      {
+        "repository": "argon-lab/argon",
+        "number": 234,
+        "title": "docs: add GitHub Actions migration check example",
+        "url": "https://github.com/argon-lab/argon/pull/234",
+        "mergedAt": "2026-12-02",
+        "release": null
       }
     ]
   }
