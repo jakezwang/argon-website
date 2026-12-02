@@ -193,7 +193,7 @@ export default function AboutPage() {
           {contributors.map((contributor) => (
             <li
               key={contributor.login}
-              className="grid gap-5 p-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-8 sm:p-8"
+              className="grid grid-cols-[minmax(0,1fr)] gap-5 p-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-8 sm:p-8"
             >
               <div className="flex items-center gap-4">
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-brand-edge">
@@ -249,7 +249,7 @@ export default function AboutPage() {
               </ul>
             </li>
           ))}
-          <li className="grid gap-5 p-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-8 sm:p-8">
+          <li className="grid grid-cols-[minmax(0,1fr)] gap-5 p-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-8 sm:p-8">
             <div className="flex items-center gap-4">
               <div
                 aria-hidden="true"
