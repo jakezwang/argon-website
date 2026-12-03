@@ -133,5 +133,22 @@
         "release": "v2.13.3"
       }
     ]
+  },
+  {
+    "login": "Beehtrix",
+    "name": "Beehtrix",
+    "url": "https://github.com/Beehtrix",
+    "avatar": "/contributors/Beehtrix.png",
+    "firstMergedAt": "2026-12-03",
+    "contributions": [
+      {
+        "repository": "argon-lab/argon-agents",
+        "number": 36,
+        "title": "Make `ArgonClient.entries()` return the whole branch history",
+        "url": "https://github.com/argon-lab/argon-agents/pull/36",
+        "mergedAt": "2026-12-03",
+        "release": null
+      }
+    ]
   }
 ]
