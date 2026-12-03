@@ -42,6 +42,11 @@ write it with the same care as the page it points to.
   about (a new minor or major version, not a patch), a new integration, a
   partnership. Use `kind: "partnership"` whenever another company or person
   is named as working with Argon; those wait for Jake's approval.
+- **Every entry carries a link**, so the post sends its reader to the site. A
+  blog post links to itself. An entry in `app/social.ts` needs a `url`: the
+  page on argonlabs.tech that shows the thing, or the release under
+  `github.com/argon-lab/`. The check and the worker both refuse an entry
+  without one.
 - Leave the line out and nothing is posted. Do not add lines for pages that
   are already more than a few days old.
 
@@ -52,7 +57,7 @@ What to write:
   on the page itself. No claim the page does not make.
 - Plain words. No `@` mentions, no links in the text, at most two hashtags,
   nothing about Jake's employer or the military.
-- At most 255 characters when there is a link (Chinese and emoji count 2).
+- At most 255 characters (Chinese and emoji count 2); the link takes the rest.
   `npm run test:social` checks all of this and runs in CI.
 - An id is posted once. Changing the text after it is live does not post it
   again, and reusing an id posts nothing.

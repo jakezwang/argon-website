@@ -45,13 +45,13 @@ export function problems(entries) {
     if (/(^|[^\w])@\w/.test(text)) say("the text mentions an account with @");
     if ((text.match(/(^|\s)#\w/g) ?? []).length > 2)
       say("more than two hashtags");
-    if (
-      entry.url !== undefined &&
-      !LINK_PREFIXES.some((prefix) => entry.url.startsWith(prefix))
-    ) {
+    // Every post sends the reader to the site, so an entry without a link is refused.
+    if (typeof entry.url !== "string" || !entry.url) {
+      say("no link; every post needs a `url`");
+    } else if (!LINK_PREFIXES.some((prefix) => entry.url.startsWith(prefix))) {
       say(`the link must start with one of ${LINK_PREFIXES.join(", ")}`);
     }
-    const total = weight(text) + (entry.url ? LINK : 0);
+    const total = weight(text) + LINK;
     if (total > MAX) say(`too long for X: ${total} of ${MAX}`);
   }
   return found;
@@ -83,6 +83,7 @@ if (process.argv.includes("--self-test")) {
       text: "hi @you https://x.test #a #b #c",
       url: "https://example.com/",
     },
+    { id: "b", date: "2026-12-02", text: "A release with nowhere to go." },
   ]);
   const expected = [
     "too long",
@@ -92,6 +93,7 @@ if (process.argv.includes("--self-test")) {
     "mentions an account",
     "hashtags",
     "must start with",
+    "no link",
   ];
   const missed = expected.filter(
     (part) => !bad.some((line) => line.includes(part)),
