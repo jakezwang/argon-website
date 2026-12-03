@@ -10,12 +10,15 @@ const base = "https://argonlabs.tech";
 export function GET() {
   const posts = [
     ...sortedPosts()
-      .filter((post) => post.x)
+      .filter(
+        (post): post is typeof post & { x: string } =>
+          typeof post.x === "string",
+      )
       .map((post) => ({
         id: `blog/${post.slug}`,
         date: post.date,
         kind: "post",
-        text: post.x!.trim(),
+        text: post.x.trim(),
         url: `${base}/blog/${post.slug}`,
       })),
     ...announcements.map((item) => ({ ...item, text: item.text.trim() })),
