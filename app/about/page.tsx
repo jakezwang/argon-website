@@ -7,12 +7,6 @@ import contributors from "../contributors.json";
 const goodFirstIssues =
   "https://github.com/argon-lab/argon/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22";
 
-// "fix: reject X" reads better here as "Reject X".
-function changeTitle(title: string) {
-  const text = title.replace(/^[a-z]+(\([^)]*\))?!?:\s*/, "");
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
 export const metadata = pageMetadata(
   "About Argon — Database Workflows for AI Agents",
   "Why Argon exists: branching, time travel, isolated experiments, and reviewed data merges for AI agents working with MongoDB.",
@@ -186,109 +180,79 @@ export default function AboutPage() {
         <h2 className="section-title">Contributors</h2>
         <p className="mt-4 max-w-2xl leading-8">
           Argon is better because of people outside the team who found a problem
-          and fixed it. Thank you. Each change is listed with the release it
-          shipped in.
+          and fixed it. Thank you.
         </p>
-        <ul className="panel mt-8 divide-y divide-brand-edge">
-          {contributors.map((contributor) => (
-            <li
-              key={contributor.login}
-              className="grid grid-cols-[minmax(0,1fr)] gap-5 p-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-8 sm:p-8"
-            >
-              <div className="flex items-center gap-4">
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-brand-edge">
-                  <Image
-                    src={contributor.avatar}
-                    alt=""
-                    fill
-                    sizes="56px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="truncate text-lg font-semibold text-brand-text">
-                    {/* A deleted GitHub account has no profile to link to. */}
-                    {contributor.url ? (
-                      <Link
-                        href={contributor.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-brand-primary"
-                      >
-                        {contributor.name}
-                      </Link>
-                    ) : (
-                      contributor.name
-                    )}
-                  </h3>
-                  <p className="truncate text-sm text-brand-muted">
-                    @{contributor.login}
-                  </p>
-                </div>
-              </div>
-              <ul className="space-y-3 self-center text-sm leading-6">
-                {contributor.contributions.map((change) => (
-                  <li key={change.url}>
+        <div className="panel mt-8 p-3 sm:p-4">
+          <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4">
+            {contributors.map((contributor) => {
+              const person = (
+                <>
+                  <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-brand-edge">
+                    <Image
+                      src={contributor.avatar}
+                      alt=""
+                      fill
+                      sizes="40px"
+                      className="object-cover"
+                    />
+                  </span>
+                  <span className="w-full min-w-0 leading-5">
+                    <span className="block text-sm font-semibold text-brand-text [overflow-wrap:anywhere] sm:truncate">
+                      {contributor.name}
+                    </span>
+                    <span className="block truncate text-xs text-brand-muted">
+                      @{contributor.login}
+                    </span>
+                  </span>
+                </>
+              );
+              // Stacked on phones so names are not cut short; one line from sm.
+              const row =
+                "flex h-full flex-col items-center gap-2 rounded-lg p-2 text-center sm:min-h-14 sm:flex-row sm:gap-3 sm:text-left";
+              return (
+                <li key={contributor.login} title={contributor.name}>
+                  {/* A deleted GitHub account has no profile to link to. */}
+                  {contributor.url ? (
                     <Link
-                      href={change.url}
+                      href={contributor.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="prose-link"
+                      className={`${row} hover:bg-brand-sunken`}
                     >
-                      {changeTitle(change.title)}
+                      {person}
                     </Link>
-                    <span className="block text-brand-muted">
-                      {change.release ? (
-                        <>
-                          Shipped in{" "}
-                          <span className="font-mono text-[0.92em]">
-                            {change.release}
-                          </span>
-                        </>
-                      ) : (
-                        "Merged, in the next release"
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-          <li className="grid grid-cols-[minmax(0,1fr)] gap-5 p-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-8 sm:p-8">
-            <div className="flex items-center gap-4">
-              <div
-                aria-hidden="true"
-                className="h-14 w-14 shrink-0 rounded-full border border-dashed border-brand-control"
-              />
-              <h3 className="text-lg font-semibold text-brand-text">You?</h3>
+                  ) : (
+                    <div className={row}>{person}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-3 flex flex-col gap-3 border-t border-brand-edge px-2 pt-4 text-sm leading-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-md">
+              Issues marked as a good first issue are scoped to a few files and
+              say where to look. Merge one and you are listed here.
+            </p>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link
+                href={goodFirstIssues}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-quiet"
+              >
+                Pick a first issue
+              </Link>
+              <Link
+                href="https://github.com/argon-lab/argon/blob/master/CONTRIBUTING.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="prose-link inline-flex min-h-11 items-center font-medium"
+              >
+                Contributing guide
+              </Link>
             </div>
-            <div className="self-center text-sm leading-6">
-              <p>
-                Issues marked as a good first issue are scoped to a few files
-                and say where to look. Merge one and you are listed here and
-                named in the release notes.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <Link
-                  href={goodFirstIssues}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-quiet"
-                >
-                  Pick a first issue
-                </Link>
-                <Link
-                  href="https://github.com/argon-lab/argon/blob/master/CONTRIBUTING.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="prose-link inline-flex min-h-11 items-center font-medium"
-                >
-                  Read the contributing guide
-                </Link>
-              </div>
-            </div>
-          </li>
-        </ul>
+          </div>
+        </div>
       </section>
 
       {/* License + CTA */}

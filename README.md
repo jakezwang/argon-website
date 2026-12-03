@@ -44,8 +44,9 @@ all three palettes; re-check when a token changes.
 
 The Contributors section of `/about` thanks people outside the team. It renders
 `app/contributors.json`, which `npm run sync:contributors` builds from the
-merged pull requests of the public Argon repositories, with the release each
-change shipped in. Avatars are copied into `public/contributors/` because the
+merged pull requests of the public Argon repositories. Each person is shown
+once, with their name, GitHub login and avatar, earliest contributor first;
+what they changed is in the engine's release notes. Avatars are copied into `public/contributors/` because the
 Content-Security-Policy only allows images from this origin. Maintainers and
 automated accounts are excluded by the lists at the top of
 `scripts/sync-contributors.mjs`.
@@ -54,12 +55,16 @@ The Contributors workflow keeps the list current on its own. Every hour, and
 at once when the engine repository reports a merged pull request, it runs
 `scripts/publish-contributors.sh`: rebuild the list and, if someone new has
 landed a change, commit it to master, which deploys the site. It refuses to
-publish a list that got shorter. `npm run test:contributors` checks the
+publish a list that would drop anyone, and someone whose GitHub account was
+deleted stays listed without a profile link. `npm run test:contributors` checks the
 committed list by hand.
 
 The instant trigger is a `repository_dispatch` event of type `contributors`.
 The engine repository sends it when its `WEBSITE_DISPATCH_TOKEN` secret is
-set; without the secret the hourly run still picks the change up.
+set. GitHub runs the hourly schedule only a few times a day, so a merge in
+another Argon repository can take hours to appear; after merging there, run
+`gh workflow run contributors.yml -R jakezwang/argon-website` to publish it at
+once.
 
 ## Search engines
 
