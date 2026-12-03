@@ -117,6 +117,19 @@ for (const entry of byLogin.values()) {
     avatarUrl: entry.avatarUrl,
   });
 }
+// Thanks are never taken back. GitHub stops returning a pull request when its
+// author's account is deleted or suspended, though the change itself stays
+// merged, so anyone already listed who is missing from the fetch keeps their
+// committed entry and avatar. Moving a login to MAINTAINERS or AUTOMATED is the
+// way to remove someone on purpose.
+const fetched = new Set(contributors.map((contributor) => contributor.login));
+const committedList = JSON.parse(
+  await readFile(dataPath, "utf8").catch(() => "[]"),
+);
+for (const contributor of committedList) {
+  if (fetched.has(contributor.login) || skipped.has(contributor.login)) continue;
+  contributors.push({ ...contributor, avatarUrl: null });
+}
 // Earliest first, so the order never reshuffles when someone new arrives.
 contributors.sort(
   (a, b) =>
@@ -190,8 +203,24 @@ const extensions = {
 await mkdir(avatarDir, { recursive: true });
 const written = new Set();
 const pictures = [];
+const types = Object.fromEntries(
+  Object.entries(extensions).map(([type, extension]) => [extension, type]),
+);
 for (const contributor of contributors) {
   const avatarUrl = avatarSources.get(contributor.login);
+  if (!avatarUrl) {
+    // A retained entry: its account is gone, so keep the committed picture.
+    const file = path.basename(contributor.avatar ?? "");
+    const type = types[path.extname(file).slice(1)];
+    if (!type) throw new Error(`avatar ${contributor.login}: no saved picture`);
+    const bytes = await readFile(path.join(avatarDir, file));
+    pictures.push({
+      label: contributor.name,
+      href: `data:${type};base64,${bytes.toString("base64")}`,
+    });
+    written.add(file);
+    continue;
+  }
   const separator = avatarUrl.includes("?") ? "&" : "?";
   const response = await fetch(`${avatarUrl}${separator}s=192`, {
     signal: AbortSignal.timeout(30000),

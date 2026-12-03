@@ -383,9 +383,18 @@ try {
       );
       const section = page.locator("#contributors");
       for (const contributor of contributors) {
-        const row = section
-          .locator("li")
-          .filter({ has: page.locator(`a[href="${contributor.url}"]`) });
+        // Rows are found by login: a deleted account keeps its row but has
+        // no profile link.
+        const row = section.locator("ul > li").filter({
+          has: page.getByText(`@${contributor.login}`, { exact: true }),
+        });
+        if (contributor.url) {
+          assert.equal(
+            await row.locator(`a[href="${contributor.url}"]`).count(),
+            1,
+            `${contributor.login}: profile is linked`,
+          );
+        }
         assert.equal(await row.count(), 1, `${contributor.login}: listed once`);
         for (const change of contributor.contributions) {
           assert.equal(
