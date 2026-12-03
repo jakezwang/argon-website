@@ -1,0 +1,29 @@
+import { sortedPosts } from "../blog/posts";
+import { announcements } from "../social";
+
+export const dynamic = "force-static";
+
+const base = "https://argonlabs.tech";
+
+// The posts this site wants announced on X. A worker outside this repository
+// reads the file, checks every entry and queues the ones that pass.
+export function GET() {
+  const posts = [
+    ...sortedPosts()
+      .filter((post) => post.x)
+      .map((post) => ({
+        id: `blog/${post.slug}`,
+        date: post.date,
+        kind: "post",
+        text: post.x!.trim(),
+        url: `${base}/blog/${post.slug}`,
+      })),
+    ...announcements.map((item) => ({ ...item, text: item.text.trim() })),
+  ];
+  return new Response(
+    JSON.stringify({ version: 1, source: "argon", posts }, null, 2),
+    {
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+    },
+  );
+}

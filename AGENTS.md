@@ -27,3 +27,33 @@ Each fact has one home; other pages link to it.
 - When a release adds a feature, update its section on /features and, if
   users will ask about it, one FAQ entry. Check the duplicate-sentence count
   across pages before and after.
+
+# Announcing on X
+
+Jake's X account announces what this site publishes. A worker outside this
+repository reads `/social.json` every 15 minutes, checks each new entry and
+puts it in his posting queue two hours ahead. **An entry that reaches
+production is posted under his name without anyone approving it first**, so
+write it with the same care as the page it points to.
+
+- **A blog post** announces itself: add an `x` line to its entry in
+  `app/blog/posts.ts`, in the same commit as the post.
+- **Anything else** goes in `app/social.ts`: a release people should hear
+  about (a new minor or major version, not a patch), a new integration, a
+  partnership. Use `kind: "partnership"` whenever another company or person
+  is named as working with Argon; those wait for Jake's approval.
+- Leave the line out and nothing is posted. Do not add lines for pages that
+  are already more than a few days old.
+
+What to write:
+
+- One fact from the page, stated so that a reader wants the rest: a number,
+  a before and after, a thing that broke. It must be true as written and be
+  on the page itself. No claim the page does not make.
+- Plain words. No `@` mentions, no links in the text, at most two hashtags,
+  nothing about Jake's employer or the military.
+- At most 255 characters when there is a link (Chinese and emoji count 2).
+  `npm run test:social` checks all of this and runs in CI.
+- An id is posted once. Changing the text after it is live does not post it
+  again, and reusing an id posts nothing.
+
