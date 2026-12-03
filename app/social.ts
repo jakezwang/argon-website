@@ -7,7 +7,9 @@ export type Announcement = {
   id: string;
   date: string; // ISO day it became public
   text: string; // the words of the post, without the link
-  url?: string; // on argonlabs.tech or under github.com/argon-lab/
+  // Required: every post sends the reader somewhere. The page on argonlabs.tech
+  // that shows the thing, or the release under github.com/argon-lab/.
+  url: string;
   // "partnership" waits for Jake's approval instead of posting on its own.
   kind: "release" | "update" | "partnership";
   hold?: boolean; // true makes this one entry wait for approval
