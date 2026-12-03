@@ -8,6 +8,9 @@ export type Post = {
   updated?: string; // ISO (last meaningful edit) — used for freshness signals
   tags: string[];
   readingMinutes: number;
+  // The words posted on X when this post goes live, without the link. Leave it
+  // out and nothing is posted. See "Announcing on X" in AGENTS.md.
+  x?: string;
 };
 
 export const posts: Post[] = [
@@ -20,6 +23,7 @@ export const posts: Post[] = [
     updated: "2026-12-02",
     tags: ["MongoDB", "AI Agents", "Undo"],
     readingMinutes: 8,
+    x: "On Argon 2.13.2: merge an AI agent's bad change into MongoDB, then let orders and a second agent's merge land on top.\n\nUndo everything since: 14 documents reverted.\n\nUndo just that merge: 6 reverted, the 7th left alone because an order had changed it.",
   },
   {
     slug: "mongodb-atlas-sandbox-review-write-back",
