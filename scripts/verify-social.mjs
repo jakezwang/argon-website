@@ -57,9 +57,29 @@ export function problems(entries) {
   return found;
 }
 
+// A blog post published from this day on has to say what happens to it on X:
+// an `x` line, or `x: false`. CI is the one step every author goes through,
+// whichever tool wrote the post, so the rule is checked here.
+const ANNOUNCE_FROM = "2026-12-03";
+export const silent = (list) =>
+  list
+    .filter((post) => post.date >= ANNOUNCE_FROM && post.x === undefined)
+    .map((post) => post.slug);
+const HOW = `Every blog post dated ${ANNOUNCE_FROM} or later needs an \`x\` line in app/blog/posts.ts.
+About two hours after the post is live, the line is posted on Jake's X account
+with the link to the post added. Nobody approves it a second time.
+
+  x: "One fact from the post that makes a reader want the rest.",
+
+True as written and stated in the post; plain words; no @ mentions, no link,
+at most two hashtags; at most 255 characters (Chinese and emoji count 2);
+nothing about Jake's employer or the military.
+To publish without announcing, write \`x: false\`.
+More: "Announcing on X" in AGENTS.md.`;
+
 const entries = [
   ...posts
-    .filter((post) => post.x)
+    .filter((post) => typeof post.x === "string")
     .map((post) => ({
       id: `blog/${post.slug}`,
       date: post.date,
@@ -106,13 +126,27 @@ if (process.argv.includes("--self-test")) {
       url: "https://argonlabs.tech/blog/a",
     },
   ]);
-  if (missed.length || clean.length) {
-    console.error("Self-test failed.", { missed, clean });
+  const quiet = silent([
+    { slug: "new-no-line", date: ANNOUNCE_FROM },
+    { slug: "new-with-line", date: ANNOUNCE_FROM, x: "A line." },
+    { slug: "new-opted-out", date: "2027-01-05", x: false },
+    { slug: "old-no-line", date: "2026-12-02" },
+  ]);
+  if (missed.length || clean.length || quiet.join() !== "new-no-line") {
+    console.error("Self-test failed.", { missed, clean, quiet });
     process.exit(1);
   }
   console.log(
     "Self-test passed: every rule catches its bad entry, and a full-length entry passes.",
   );
+}
+
+const quietPosts = silent(posts);
+if (quietPosts.length) {
+  console.error(
+    `Blog posts published without an \`x\` line:\n${quietPosts.map((slug) => `  ${slug}`).join("\n")}\n\n${HOW}`,
+  );
+  process.exit(1);
 }
 
 const found = problems(entries);

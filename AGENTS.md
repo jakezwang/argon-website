@@ -37,7 +37,10 @@ production is posted under his name without anyone approving it first**, so
 write it with the same care as the page it points to.
 
 - **A blog post** announces itself: add an `x` line to its entry in
-  `app/blog/posts.ts`, in the same commit as the post.
+  `app/blog/posts.ts`, in the same commit as the post. A post dated
+  2026-12-03 or later must have the line, or `x: false` when Jake has said
+  not to announce it. `npm run test:social` fails without one or the other
+  and prints these rules, so this holds whichever tool wrote the post.
 - **Anything else** goes in `app/social.ts`: a release people should hear
   about (a new minor or major version, not a patch), a new integration, a
   partnership. Use `kind: "partnership"` whenever another company or person
@@ -47,8 +50,7 @@ write it with the same care as the page it points to.
   page on argonlabs.tech that shows the thing, or the release under
   `github.com/argon-lab/`. The check and the worker both refuse an entry
   without one.
-- Leave the line out and nothing is posted. Do not add lines for pages that
-  are already more than a few days old.
+- Do not add lines for pages that are already more than a few days old.
 
 What to write:
 

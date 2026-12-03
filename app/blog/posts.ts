@@ -8,9 +8,11 @@ export type Post = {
   updated?: string; // ISO (last meaningful edit) — used for freshness signals
   tags: string[];
   readingMinutes: number;
-  // The words posted on X when this post goes live, without the link. Leave it
-  // out and nothing is posted. See "Announcing on X" in AGENTS.md.
-  x?: string;
+  // The words posted on X when this post goes live, without the link, or
+  // `false` to publish without announcing. A post dated 2026-12-03 or later
+  // must have one or the other: `npm run test:social` fails without it.
+  // See "Announcing on X" in AGENTS.md.
+  x?: string | false;
 };
 
 export const posts: Post[] = [
