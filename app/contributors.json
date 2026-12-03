@@ -1,5 +1,22 @@
 [
   {
+    "login": "dajiaohuang",
+    "name": "Wu Shuwen",
+    "url": null,
+    "avatar": "/contributors/dajiaohuang.jpg",
+    "firstMergedAt": "2026-11-02",
+    "contributions": [
+      {
+        "repository": "argon-lab/argon",
+        "number": 60,
+        "title": "fix: reject non-positive sandbox TTL extensions",
+        "url": "https://github.com/argon-lab/argon/commit/9843c36905819265a42b639590c92316510a8990",
+        "mergedAt": "2026-11-02",
+        "release": "v2.1.4"
+      }
+    ]
+  },
+  {
     "login": "MichielMAnalytics",
     "name": "Michiel Voortman",
     "url": "https://github.com/MichielMAnalytics",
@@ -67,6 +84,23 @@
     ]
   },
   {
+    "login": "DeviousCardi",
+    "name": "DeviousCardi",
+    "url": null,
+    "avatar": "/contributors/DeviousCardi.png",
+    "firstMergedAt": "2026-11-19",
+    "contributions": [
+      {
+        "repository": "argon-lab/argon",
+        "number": 149,
+        "title": "Make doctor check the operationTime that checkout depends on",
+        "url": "https://github.com/argon-lab/argon/commit/22a3db2a4b52ccab10514d7f5d735134916b6225",
+        "mergedAt": "2026-11-19",
+        "release": "v2.8.1"
+      }
+    ]
+  },
+  {
     "login": "arpitgoswami",
     "name": "Arpit Goswami",
     "url": "https://github.com/arpitgoswami",
@@ -79,7 +113,7 @@
         "title": "Describe sharded sources as unsupported, not untested",
         "url": "https://github.com/argon-lab/argon/pull/239",
         "mergedAt": "2026-12-02",
-        "release": null
+        "release": "v2.13.3"
       }
     ]
   },
@@ -96,7 +130,7 @@
         "title": "docs: add GitHub Actions migration check example",
         "url": "https://github.com/argon-lab/argon/pull/234",
         "mergedAt": "2026-12-02",
-        "release": null
+        "release": "v2.13.3"
       }
     ]
   }

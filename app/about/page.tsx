@@ -207,14 +207,19 @@ export default function AboutPage() {
                 </div>
                 <div className="min-w-0">
                   <h3 className="truncate text-lg font-semibold text-brand-text">
-                    <Link
-                      href={contributor.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-brand-primary"
-                    >
-                      {contributor.name}
-                    </Link>
+                    {/* A deleted GitHub account has no profile to link to. */}
+                    {contributor.url ? (
+                      <Link
+                        href={contributor.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-brand-primary"
+                      >
+                        {contributor.name}
+                      </Link>
+                    ) : (
+                      contributor.name
+                    )}
                   </h3>
                   <p className="truncate text-sm text-brand-muted">
                     @{contributor.login}

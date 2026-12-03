@@ -4,16 +4,23 @@
 # committing.
 set -euo pipefail
 
-count() { node -p "require('./app/contributors.json').length"; }
+logins() {
+  node -e 'for (const c of require("./app/contributors.json")) console.log(c.login)' | sort
+}
 
-before=$(count)
+before_logins=$(logins)
+before=$(printf '%s\n' "$before_logins" | grep -c . || true)
 node scripts/sync-contributors.mjs
-after=$(count)
+after_logins=$(logins)
+after=$(printf '%s\n' "$after_logins" | grep -c . || true)
 
-# People are only ever added. A shorter list means the data source returned
-# something wrong, and publishing it would remove someone's thanks.
-if [ "$after" -lt "$before" ]; then
-  echo "FAIL: the list shrank from $before to $after; not publishing." >&2
+# People are only ever added. Compare the logins, not the count: one removal
+# and one addition in the same run leave the count unchanged, and publishing
+# that would remove someone's thanks.
+removed=$(comm -23 <(printf '%s\n' "$before_logins") <(printf '%s\n' "$after_logins") | grep . || true)
+if [ -n "$removed" ]; then
+  echo "FAIL: these contributors would be removed; not publishing:" >&2
+  printf '  %s\n' $removed >&2
   exit 1
 fi
 
