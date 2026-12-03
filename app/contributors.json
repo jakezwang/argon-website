@@ -4,151 +4,55 @@
     "name": "Wu Shuwen",
     "url": null,
     "avatar": "/contributors/dajiaohuang.jpg",
-    "firstMergedAt": "2026-11-02",
-    "contributions": [
-      {
-        "repository": "argon-lab/argon",
-        "number": 60,
-        "title": "fix: reject non-positive sandbox TTL extensions",
-        "url": "https://github.com/argon-lab/argon/commit/9843c36905819265a42b639590c92316510a8990",
-        "mergedAt": "2026-11-02",
-        "release": "v2.1.4"
-      }
-    ]
+    "firstMergedAt": "2026-11-02"
   },
   {
     "login": "MichielMAnalytics",
     "name": "Michiel Voortman",
     "url": "https://github.com/MichielMAnalytics",
     "avatar": "/contributors/MichielMAnalytics.jpg",
-    "firstMergedAt": "2026-11-17",
-    "contributions": [
-      {
-        "repository": "argon-lab/argon",
-        "number": 101,
-        "title": "docs: add an example with a boxd code sandbox and an Argon sandbox",
-        "url": "https://github.com/argon-lab/argon/pull/101",
-        "mergedAt": "2026-11-17",
-        "release": "v2.4.0"
-      }
-    ]
+    "firstMergedAt": "2026-11-17"
   },
   {
     "login": "prascli",
     "name": "Indra Prasetya",
     "url": "https://github.com/prascli",
     "avatar": "/contributors/prascli.jpg",
-    "firstMergedAt": "2026-11-17",
-    "contributions": [
-      {
-        "repository": "argon-lab/argon",
-        "number": 99,
-        "title": "feat(cli): add JSON output to gc and restore (#75)",
-        "url": "https://github.com/argon-lab/argon/pull/99",
-        "mergedAt": "2026-11-17",
-        "release": "v2.4.0"
-      },
-      {
-        "repository": "argon-lab/argon",
-        "number": 111,
-        "title": "fix(boxd): handle null changes in host review()",
-        "url": "https://github.com/argon-lab/argon/pull/111",
-        "mergedAt": "2026-11-18",
-        "release": "v2.4.1"
-      },
-      {
-        "repository": "argon-lab/argon",
-        "number": 201,
-        "title": "feat(cli): add -o json to migrate-wal",
-        "url": "https://github.com/argon-lab/argon/pull/201",
-        "mergedAt": "2026-11-22",
-        "release": "v2.13.0"
-      }
-    ]
+    "firstMergedAt": "2026-11-17"
   },
   {
     "login": "dev-celeste",
     "name": "Maria",
     "url": "https://github.com/dev-celeste",
     "avatar": "/contributors/dev-celeste.png",
-    "firstMergedAt": "2026-11-18",
-    "contributions": [
-      {
-        "repository": "argon-lab/argon",
-        "number": 109,
-        "title": "docs: add an OpenAI Agents SDK sandbox example (#88)",
-        "url": "https://github.com/argon-lab/argon/pull/109",
-        "mergedAt": "2026-11-18",
-        "release": "v2.7.0"
-      }
-    ]
+    "firstMergedAt": "2026-11-18"
   },
   {
     "login": "DeviousCardi",
     "name": "DeviousCardi",
     "url": null,
     "avatar": "/contributors/DeviousCardi.png",
-    "firstMergedAt": "2026-11-19",
-    "contributions": [
-      {
-        "repository": "argon-lab/argon",
-        "number": 149,
-        "title": "Make doctor check the operationTime that checkout depends on",
-        "url": "https://github.com/argon-lab/argon/commit/22a3db2a4b52ccab10514d7f5d735134916b6225",
-        "mergedAt": "2026-11-19",
-        "release": "v2.8.1"
-      }
-    ]
+    "firstMergedAt": "2026-11-19"
   },
   {
     "login": "arpitgoswami",
     "name": "Arpit Goswami",
     "url": "https://github.com/arpitgoswami",
     "avatar": "/contributors/arpitgoswami.jpg",
-    "firstMergedAt": "2026-12-02",
-    "contributions": [
-      {
-        "repository": "argon-lab/argon",
-        "number": 239,
-        "title": "Describe sharded sources as unsupported, not untested",
-        "url": "https://github.com/argon-lab/argon/pull/239",
-        "mergedAt": "2026-12-02",
-        "release": "v2.13.3"
-      }
-    ]
+    "firstMergedAt": "2026-12-02"
   },
   {
     "login": "isyanpcr",
     "name": "Muhammad Isyan Maulana",
     "url": "https://github.com/isyanpcr",
     "avatar": "/contributors/isyanpcr.png",
-    "firstMergedAt": "2026-12-02",
-    "contributions": [
-      {
-        "repository": "argon-lab/argon",
-        "number": 234,
-        "title": "docs: add GitHub Actions migration check example",
-        "url": "https://github.com/argon-lab/argon/pull/234",
-        "mergedAt": "2026-12-02",
-        "release": "v2.13.3"
-      }
-    ]
+    "firstMergedAt": "2026-12-02"
   },
   {
     "login": "Beehtrix",
     "name": "Beehtrix",
     "url": "https://github.com/Beehtrix",
     "avatar": "/contributors/Beehtrix.png",
-    "firstMergedAt": "2026-12-03",
-    "contributions": [
-      {
-        "repository": "argon-lab/argon-agents",
-        "number": 36,
-        "title": "Make `ArgonClient.entries()` return the whole branch history",
-        "url": "https://github.com/argon-lab/argon-agents/pull/36",
-        "mergedAt": "2026-12-03",
-        "release": null
-      }
-    ]
+    "firstMergedAt": "2026-12-03"
   }
 ]

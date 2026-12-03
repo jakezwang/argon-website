@@ -383,30 +383,33 @@ try {
       );
       const section = page.locator("#contributors");
       for (const contributor of contributors) {
-        // Rows are found by login: a deleted account keeps its row but has
-        // no profile link.
-        const row = section.locator("ul > li").filter({
+        // Each person appears once, with their name, @login and avatar.
+        // A deleted account keeps its entry but has no profile link.
+        const item = section.locator("ul > li").filter({
           has: page.getByText(`@${contributor.login}`, { exact: true }),
         });
+        assert.equal(await item.count(), 1, `${contributor.login}: listed once`);
+        assert.equal(
+          await item.getByText(contributor.name, { exact: true }).count(),
+          1,
+          `${contributor.login}: name shown`,
+        );
+        assert.equal(
+          await item.locator("a").count(),
+          contributor.url ? 1 : 0,
+          `${contributor.login}: profile link`,
+        );
         if (contributor.url) {
           assert.equal(
-            await row.locator(`a[href="${contributor.url}"]`).count(),
-            1,
-            `${contributor.login}: profile is linked`,
+            await item.locator("a").getAttribute("href"),
+            contributor.url,
+            `${contributor.login}: profile link target`,
           );
         }
-        assert.equal(await row.count(), 1, `${contributor.login}: listed once`);
-        for (const change of contributor.contributions) {
-          assert.equal(
-            await row.locator(`a[href="${change.url}"]`).count(),
-            1,
-            `${contributor.login}: ${change.url} is linked`,
-          );
-        }
-        await row.scrollIntoViewIfNeeded();
+        await item.scrollIntoViewIfNeeded();
         await page.waitForFunction(
           (image) => image.complete && image.naturalWidth > 0,
-          await row.locator("img").elementHandle(),
+          await item.locator("img").elementHandle(),
         );
       }
       assert.equal(

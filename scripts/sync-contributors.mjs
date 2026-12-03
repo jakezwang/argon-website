@@ -64,56 +64,38 @@ async function paged(pathname) {
   }
 }
 
-// The release a change shipped in is the first one published after it merged.
-function shippedIn(releases, mergedAt) {
-  const later = releases
-    .filter((release) => release.published_at > mergedAt)
-    .sort((a, b) => a.published_at.localeCompare(b.published_at));
-  return later.length ? later[0].tag_name : null;
-}
-
 const skipped = new Set([...MAINTAINERS, ...AUTOMATED]);
+// Only who contributed is kept, not what or in which release: the About page
+// shows each person once, and the list changes only when someone new arrives.
 const byLogin = new Map();
 for (const repository of REPOSITORIES) {
   const pulls = await paged(`/repos/${repository}/pulls?state=closed`);
-  const releases = await paged(`/repos/${repository}/releases`);
-  const published = releases.filter(
-    (release) => !release.draft && !release.prerelease && release.published_at,
-  );
   for (const pull of pulls) {
-    const mergedAt = pull.merged_at;
+    const mergedAt = pull.merged_at?.slice(0, 10);
     if (!mergedAt || pull.user.type !== "User") continue;
     if (skipped.has(pull.user.login)) continue;
-    const entry = byLogin.get(pull.user.login) ?? {
-      login: pull.user.login,
-      avatarUrl: pull.user.avatar_url,
-      contributions: [],
-    };
-    entry.contributions.push({
-      repository,
-      number: pull.number,
-      title: pull.title,
-      url: pull.html_url,
-      mergedAt: mergedAt.slice(0, 10),
-      release: shippedIn(published, mergedAt),
-    });
-    byLogin.set(pull.user.login, entry);
+    const entry = byLogin.get(pull.user.login);
+    if (!entry) {
+      byLogin.set(pull.user.login, {
+        login: pull.user.login,
+        avatarUrl: pull.user.avatar_url,
+        firstMergedAt: mergedAt,
+      });
+    } else if (mergedAt < entry.firstMergedAt) {
+      entry.firstMergedAt = mergedAt;
+    }
   }
 }
 
 const contributors = [];
 for (const entry of byLogin.values()) {
   const profile = await github(`/users/${entry.login}`);
-  entry.contributions.sort(
-    (a, b) => a.mergedAt.localeCompare(b.mergedAt) || a.number - b.number,
-  );
   contributors.push({
     login: entry.login,
     name: profile.name || entry.login,
     url: profile.html_url,
     avatar: null,
-    firstMergedAt: entry.contributions[0].mergedAt,
-    contributions: entry.contributions,
+    firstMergedAt: entry.firstMergedAt,
     avatarUrl: entry.avatarUrl,
   });
 }
@@ -128,7 +110,8 @@ const committedList = JSON.parse(
 );
 for (const contributor of committedList) {
   if (fetched.has(contributor.login) || skipped.has(contributor.login)) continue;
-  contributors.push({ ...contributor, avatarUrl: null });
+  const { login, name, url, avatar, firstMergedAt } = contributor;
+  contributors.push({ login, name, url, avatar, firstMergedAt, avatarUrl: null });
 }
 // Earliest first, so the order never reshuffles when someone new arrives.
 contributors.sort(
