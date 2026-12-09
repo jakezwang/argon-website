@@ -68,5 +68,33 @@
     "url": "https://github.com/PandaHUN777",
     "avatar": "/contributors/PandaHUN777.jpg",
     "firstMergedAt": "2026-12-05"
+  },
+  {
+    "login": "alanveloper-epam",
+    "name": "alanveloper-epam",
+    "url": "https://github.com/alanveloper-epam",
+    "avatar": "/contributors/alanveloper-epam.jpg",
+    "firstMergedAt": "2026-12-09"
+  },
+  {
+    "login": "JuanMCanchala",
+    "name": "Juan Manuel",
+    "url": "https://github.com/JuanMCanchala",
+    "avatar": "/contributors/JuanMCanchala.png",
+    "firstMergedAt": "2026-12-09"
+  },
+  {
+    "login": "kccrcodes",
+    "name": "Kalent ",
+    "url": "https://github.com/kccrcodes",
+    "avatar": "/contributors/kccrcodes.jpg",
+    "firstMergedAt": "2026-12-09"
+  },
+  {
+    "login": "KristofersJurevics",
+    "name": "Kristofers Jurevics",
+    "url": "https://github.com/KristofersJurevics",
+    "avatar": "/contributors/KristofersJurevics.png",
+    "firstMergedAt": "2026-12-09"
   }
 ]
