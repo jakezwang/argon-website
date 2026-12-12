@@ -119,10 +119,24 @@
     "firstMergedAt": "2026-12-10"
   },
   {
+    "login": "Dio77799",
+    "name": "James V",
+    "url": "https://github.com/Dio77799",
+    "avatar": "/contributors/Dio77799.png",
+    "firstMergedAt": "2026-12-12"
+  },
+  {
     "login": "flaviomartil",
     "name": "Flávio Martil",
     "url": "https://github.com/flaviomartil",
     "avatar": "/contributors/flaviomartil.png",
+    "firstMergedAt": "2026-12-12"
+  },
+  {
+    "login": "khoipn21",
+    "name": "Pham Ngoc Khoi",
+    "url": "https://github.com/khoipn21",
+    "avatar": "/contributors/khoipn21.jpg",
     "firstMergedAt": "2026-12-12"
   }
 ]
