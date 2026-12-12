@@ -4,6 +4,7 @@ import {
   gitDifferences,
   gitMap,
   install,
+  mcpTools,
   product,
 } from "../product";
 import { posts } from "../blog/posts";
@@ -11,6 +12,8 @@ import { posts } from "../blog/posts";
 export const dynamic = "force-static";
 
 export function GET() {
+  const readOnlyTools = mcpTools.filter(([, annotation]) => annotation === "read-only");
+  const destructiveTools = mcpTools.filter(([, annotation]) => annotation === "destructive");
   const text = `# Argon
 
 > Argon gives AI agents disposable MongoDB sandboxes. Underneath it is Git for MongoDB: an MIT-licensed, self-hosted engine with branching, diff, reviewed merge, time travel, and undo.
@@ -51,9 +54,9 @@ ${capabilities.map(([title, detail]) => `- **${title}**: ${detail}`).join("\n")}
 
 ## MCP server
 
-- \`argon mcp\` serves 13 tools over stdio: argon_sandbox_create, argon_sandbox_discard, argon_sandbox_keep, argon_branch_list, argon_connect, argon_diff, argon_merge_preview, argon_merge_apply, argon_undo, argon_snapshot_create, argon_pin_create, argon_pin_list, argon_pin_sandbox.
-- Every tool declares MCP annotations. argon_branch_list, argon_diff and argon_pin_list are read-only; argon_merge_apply, argon_undo and argon_sandbox_discard are destructive.
-- \`argon mcp --disable-tools argon_merge_apply\` withholds the apply tool so a person applies the reviewed plan with \`argon merge apply <plan-id>\`. \`--disable-tools\` takes a comma-separated list; \`argon mcp --read-only\` offers only the three read-only tools.
+- \`argon mcp\` serves ${mcpTools.length} tools over stdio, or over Streamable HTTP with \`argon mcp --http\`: ${mcpTools.map(([name]) => name).join(", ")}.
+- Every tool declares MCP annotations. ${readOnlyTools.map(([name]) => name).join(", ")} are read-only; ${destructiveTools.map(([name]) => name).join(", ")} are destructive.
+- \`argon mcp --disable-tools argon_merge_apply\` withholds the apply tool so a person applies the reviewed plan with \`argon merge apply <plan-id>\`. \`--disable-tools\` takes a comma-separated list; \`argon mcp --read-only\` offers only the ${readOnlyTools.length} read-only tools.
 - The server starts without a reachable MongoDB: the handshake and tools/list need no database, and it connects in the background as soon as MongoDB answers. A restarted server also resumes capture for sandboxes an earlier server handed out, without a tool call. A tool called while MongoDB is unreachable returns a tool error and the server stays up.
 - Supported MCP revisions: 2024-11-05, 2025-03-26 and 2025-06-18 (handshake based). The 2026-07-28 per-request protocol is not supported; clients that support both fall back to the handshake.
 

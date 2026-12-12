@@ -15,6 +15,26 @@ export const product = {
     "Read-your-writes barrier for the wire proxy",
   ],
 };
+// Tool names and annotations from the published Argon CLI in release.json.
+export const mcpTools: ReadonlyArray<
+  readonly [name: string, annotation?: "read-only" | "destructive"]
+> = [
+  ["argon_sandbox_create"],
+  ["argon_sandbox_discard", "destructive"],
+  ["argon_sandbox_keep"],
+  ["argon_sandbox_extend"],
+  ["argon_branch_list", "read-only"],
+  ["argon_connect"],
+  ["argon_diff", "read-only"],
+  ["argon_merge_preview"],
+  ["argon_merge_apply", "destructive"],
+  ["argon_undo", "destructive"],
+  ["argon_pin_create"],
+  ["argon_pin_list", "read-only"],
+  ["argon_pin_sandbox"],
+  ["argon_snapshot_create"],
+];
+
 export const sourceTesting =
   "Importing, following and write-back are tested with MongoDB 6.0, 7.0 and 8.0, with access control and TLS, across primary elections, and on MongoDB Atlas including free M0 and dedicated replica-set M10 sources. The engine is also tested on Atlas M0. Sharded sources are unsupported. Atlas Flex, Atlas failover while following, the console on Atlas and the engine on dedicated Atlas tiers remain untested.";
 export const sandboxCredential =
