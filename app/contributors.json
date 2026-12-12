@@ -138,5 +138,19 @@
     "url": "https://github.com/khoipn21",
     "avatar": "/contributors/khoipn21.jpg",
     "firstMergedAt": "2026-12-12"
+  },
+  {
+    "login": "kragent66-glitch",
+    "name": "Utkarsh Bhangale",
+    "url": "https://github.com/kragent66-glitch",
+    "avatar": "/contributors/kragent66-glitch.png",
+    "firstMergedAt": "2026-12-12"
+  },
+  {
+    "login": "ProstoAndriuha",
+    "name": "Andrei Toma",
+    "url": "https://github.com/ProstoAndriuha",
+    "avatar": "/contributors/ProstoAndriuha.png",
+    "firstMergedAt": "2026-12-12"
   }
 ]
