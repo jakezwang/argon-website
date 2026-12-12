@@ -36,7 +36,7 @@ const surfaces: Surface[] = [
     setupLabel: "Register it once",
     setup: install.mcp,
     blurb:
-      "Thirteen tools over stdio. Each one declares whether it only reads and whether it can destroy data. The agent opens its own sandbox, does its work and prepares a merge plan. Pass --disable-tools argon_merge_apply if a person should apply it. While the server runs it captures every sandbox it hands out; check capture health before you rely on history.",
+      "Fourteen tools over stdio. Each one declares whether it only reads and whether it can destroy data. The agent opens its own sandbox, does its work and prepares a merge plan. Pass --disable-tools argon_merge_apply if a person should apply it. While the server runs it captures every sandbox it hands out; check capture health before you rely on history.",
     exchange: {
       sendLabel: "The agent calls a tool",
       send: [

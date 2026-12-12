@@ -136,7 +136,7 @@ export const posts: Post[] = [
     description:
       "Use Argon’s MCP server to create MongoDB sandboxes, review merges, undo changes, and pin a starting state. Learn which tools manage branches and how drivers access the data.",
     date: "2026-07-08",
-    updated: "2026-11-19",
+    updated: "2026-12-12",
     tags: ["MCP", "AI Agents", "MongoDB"],
     readingMinutes: 7,
   },
