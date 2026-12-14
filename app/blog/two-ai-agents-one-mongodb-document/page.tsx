@@ -384,8 +384,7 @@ argon.undo(
       <Excerpt
         label="Run the complete example"
         language="bash"
-        code={`export ARGON_API_URL='http://127.0.0.1:1818'
-python examples/two_agent_review.py`}
+        code={`ARGON_API_URL=http://127.0.0.1:1818 ARGON_API_TOKEN='' python examples/two_agent_review.py`}
       />
       <p>
         The output includes these fields. The generated project name and pin LSN
