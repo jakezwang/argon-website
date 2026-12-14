@@ -231,7 +231,7 @@ ${install.python}`}
         <CodeBlock
           label="Terminal B · Run the two-agent review"
           language="bash"
-          code={`ARGON_API_URL=http://127.0.0.1:1818 \\
+          code={`ARGON_API_URL=http://127.0.0.1:1818 ARGON_API_TOKEN='' \\
   python examples/two_agent_review.py`}
         />
         <div className="border-l-2 border-brand-primary pl-4">
@@ -254,8 +254,9 @@ ${install.python}`}
         </p>
         <p>
           If the API connection is refused, check that terminal A is still
-          running. An authenticated server also needs{" "}
-          <code>ARGON_API_TOKEN</code> set in terminal B.
+          running. The command clears any inherited token for this local run. If
+          your console requires authentication, set its token in terminal B and
+          remove <code>ARGON_API_TOKEN=&apos;&apos;</code> from the command.
         </p>
         <a
           className="prose-link inline-flex min-h-11 items-center"
