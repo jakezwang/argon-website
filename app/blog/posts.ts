@@ -17,6 +17,17 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "verify-mongodb-restore-before-agent-tests",
+    title: "How to Verify a MongoDB Restore Before Running Agent Tests",
+    description:
+      "Three mongorestore runs reported success. Only one had the right test data. Reproduce both failures and preview one write in a MongoDB sandbox.",
+    date: "2026-12-16",
+    updated: "2026-12-16",
+    tags: ["MongoDB", "AI Agents", "Testing"],
+    readingMinutes: 4,
+    x: false,
+  },
+  {
     slug: "undo-ai-agent-merge-mongodb",
     title: "Undo One AI Agent's Merge in MongoDB Without Losing Later Writes",
     description:

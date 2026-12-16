@@ -311,7 +311,11 @@ export default function Page() {
         Read-only access is the right answer when the agent only needs to look.
         A restored cluster or a dump is simpler when nobody needs the
         agent&apos;s changes afterwards, or when the copy does not have to keep
-        up with Atlas. Argon is for the case where an agent&apos;s work is meant
+        up with Atlas. If you use a dump for testing,{" "}
+        <a href="/blog/verify-mongodb-restore-before-agent-tests">
+          verify the restored documents
+        </a>{" "}
+        before the first run. Argon is for the case where an agent&apos;s work is meant
         to reach Atlas, and someone has to see it first. For branching tools
         beyond MongoDB, see{" "}
         <a href="/blog/database-branching-tools-compared">
