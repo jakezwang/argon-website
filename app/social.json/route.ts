@@ -21,7 +21,11 @@ export function GET() {
         text: post.x.trim(),
         url: `${base}/blog/${post.slug}`,
       })),
-    ...announcements.map((item) => ({ ...item, text: item.text.trim() })),
+    // `source` and `published` are for the check and the reviewer, not the post.
+    ...announcements.map(({ source, published, ...item }) => ({
+      ...item,
+      text: item.text.trim(),
+    })),
   ];
   return new Response(
     JSON.stringify({ version: 1, source: "argon", posts }, null, 2),
