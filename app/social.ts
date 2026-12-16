@@ -10,9 +10,25 @@ export type Announcement = {
   // Required: every post sends the reader somewhere. The page on argonlabs.tech
   // that shows the thing, or the release under github.com/argon-lab/.
   url: string;
-  // "partnership" waits for Jake's approval instead of posting on its own.
-  kind: "release" | "update" | "partnership";
+  // "weekly" is the one post a week about the project, "news" the same slot
+  // used for something that happened elsewhere. "partnership" waits for Jake's
+  // approval instead of posting on its own.
+  kind: "release" | "update" | "weekly" | "news" | "partnership";
+  // Where every fact in the text can be checked. Required for "weekly" and
+  // "news"; for "news" it is the first-hand source and `published` its date.
+  // Not part of the post.
+  source?: string;
+  published?: string; // ISO day the news itself came out
   hold?: boolean; // true makes this one entry wait for approval
 };
 
-export const announcements: Announcement[] = [];
+export const announcements: Announcement[] = [
+  {
+    id: "weekly/2026-12-15",
+    date: "2026-12-16",
+    kind: "weekly",
+    text: "26 pull requests were merged into Argon last week. One of them was mine.\n\nThe other 25 came from 12 people. One lets an AI agent undo exactly the merge it applied, which is more than most coworkers offer. It is merged, not released yet.",
+    url: "https://github.com/argon-lab/argon/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-12-07..2026-12-13",
+    source: "https://github.com/argon-lab/argon/pull/263",
+  },
+];

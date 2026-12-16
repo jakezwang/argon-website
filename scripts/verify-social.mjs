@@ -57,6 +57,34 @@ export function problems(entries) {
   return found;
 }
 
+// The weekly slot: one post a week, about the project ("weekly") or about
+// something that happened elsewhere ("news"). Both name where the facts can be
+// checked. News has to be fresh, because old incidents are republished as new.
+const DAY = 86_400_000;
+const NEWS_DAYS = 7;
+export function weeklyProblems(list) {
+  const found = [];
+  const slot = list
+    .filter((item) => item.kind === "weekly" || item.kind === "news")
+    .sort((a, b) => a.date.localeCompare(b.date));
+  for (const [i, item] of slot.entries()) {
+    const say = (message) => found.push(`${item.id}: ${message}`);
+    if (!/^https:\/\/\S+$/.test(item.source ?? ""))
+      say("no `source`; name the https address where the facts can be checked");
+    if (item.kind === "news") {
+      const age = (Date.parse(item.date) - Date.parse(item.published)) / DAY;
+      if (!(age >= 0 && age <= NEWS_DAYS))
+        say(
+          `news needs a \`published\` day at most ${NEWS_DAYS} days before its date`,
+        );
+    }
+    const previous = slot[i - 1];
+    if (previous && Date.parse(item.date) - Date.parse(previous.date) < 6 * DAY)
+      say(`less than 6 days after ${previous.id}; the slot is once a week`);
+  }
+  return found;
+}
+
 // A blog post published from this day on has to say what happens to it on X:
 // an `x` line, or `x: false`. CI is the one step every author goes through,
 // whichever tool wrote the post, so the rule is checked here.
@@ -132,8 +160,46 @@ if (process.argv.includes("--self-test")) {
     { slug: "new-opted-out", date: "2027-01-05", x: false },
     { slug: "old-no-line", date: "2026-12-02" },
   ]);
-  if (missed.length || clean.length || quiet.join() !== "new-no-line") {
-    console.error("Self-test failed.", { missed, clean, quiet });
+  const source = "https://example.com/primary";
+  const week = (id, date, over) => ({
+    id,
+    date,
+    kind: "weekly",
+    source,
+    ...over,
+  });
+  const news = { kind: "news", published: "2026-12-30" };
+  const weeklyBad = weeklyProblems([
+    week("w1", "2026-12-01"),
+    week("too-soon", "2026-12-06"),
+    week("no-source", "2026-12-14", { source: undefined }),
+    week("old-news", "2027-01-07", news),
+    week("undated-news", "2027-01-14", { kind: "news" }),
+    week("future-news", "2027-01-21", { ...news, published: "2027-01-22" }),
+  ]).map((line) => line.split(":")[0]);
+  const weeklyFine = weeklyProblems([
+    week("w1", "2026-12-01"),
+    { id: "release", date: "2026-12-02", kind: "release" },
+    week("six-days", "2026-12-07"),
+    week("seven-day-news", "2027-01-06", news),
+  ]);
+  const weeklyOk =
+    weeklyBad.join() ===
+      "too-soon,no-source,old-news,undated-news,future-news" &&
+    !weeklyFine.length;
+  if (
+    missed.length ||
+    clean.length ||
+    quiet.join() !== "new-no-line" ||
+    !weeklyOk
+  ) {
+    console.error("Self-test failed.", {
+      missed,
+      clean,
+      quiet,
+      weeklyBad,
+      weeklyFine,
+    });
     process.exit(1);
   }
   console.log(
@@ -149,7 +215,7 @@ if (quietPosts.length) {
   process.exit(1);
 }
 
-const found = problems(entries);
+const found = [...problems(entries), ...weeklyProblems(announcements)];
 if (found.length) {
   console.error(
     `X announcements with problems:\n${found.map((line) => `  ${line}`).join("\n")}`,
