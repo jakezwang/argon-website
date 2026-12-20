@@ -29,7 +29,7 @@ export const metadata = {
 const faq = [
   {
     q: "What is an MCP server for MongoDB?",
-    a: "An MCP (Model Context Protocol) server exposes tools an AI agent can call. Argon’s 13 MCP tools manage sandboxes, branch connections, diffs, merge plans, undo, snapshots, and pins. Data reads and writes use the returned MongoDB connection; retained-history queries are available through Argon’s CLI and REST API.",
+    a: "An MCP (Model Context Protocol) server exposes tools an AI agent can call. Argon’s 14 MCP tools manage sandboxes, branch connections, diffs, merge plans, undo, snapshots, and pins. Data reads and writes use the returned MongoDB connection; retained-history queries are available through Argon’s CLI and REST API.",
   },
   {
     q: "How is Argon’s MCP server different from a standard MongoDB MCP server?",
@@ -54,7 +54,7 @@ export default function Page() {
     <ArticleLayout post={post} faq={faq}>
       <p>
         MongoDB sandboxes give an agent a separate database for its writes.{" "}
-        <a href="https://github.com/argon-lab/argon">Argon</a> exposes 13 tools
+        <a href="https://github.com/argon-lab/argon">Argon</a> exposes 14 tools
         through the Model Context Protocol (MCP) to manage sandboxes,
         connections, document diffs, merge plans, undo, snapshots, and pins.
         Deployment, credentials, and enabled tools determine what the agent can

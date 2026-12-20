@@ -45,6 +45,8 @@ write it with the same care as the page it points to.
   about (a new minor or major version, not a patch), a new integration, a
   partnership. Use `kind: "partnership"` whenever another company or person
   is named as working with Argon; those wait for Jake's approval.
+- **One post a week about the project** goes in `app/social.ts` too; see
+  "The weekly post" below.
 - **Every entry carries a link**, so the post sends its reader to the site. A
   blog post links to itself. An entry in `app/social.ts` needs a `url`: the
   page on argonlabs.tech that shows the thing, or the release under
@@ -63,4 +65,32 @@ What to write:
   `npm run test:social` checks all of this and runs in CI.
 - An id is posted once. Changing the text after it is live does not post it
   again, and reusing an id posts nothing.
+
+## The weekly post
+
+Once a week Jake's X account says one thing about Argon, also in a week without
+a release. It is one fact with a point, not a changelog. Use the first of these
+that gives a good line:
+
+1. **What changed.** Something a user will notice, or something about how it was
+   built: who contributed, what broke, what was harder than it looked. Merged is
+   not released: if it is only on `master`, say it is not released yet.
+2. **News**, `kind: "news"`: something from the last 7 days about AI agents and
+   databases that an existing page here speaks to; link to that page. Open the
+   first-hand source (the company's own post, the incident report, the
+   repository), put it in `source` and its day in `published`. Search results
+   recycle old incidents under new dates, so check when it happened. State only
+   what the source says, name no one as a customer or partner, and make no joke
+   about people who lost data.
+3. **Something already true**: one fact from a page here that has not been
+   posted before.
+
+For the first and third use `kind: "weekly"` and put the page that proves the
+fact in `source`. The id is `weekly/<date>` or `news/<date>`. Skip the week if a
+blog post or release was announced in the three days before. No performance
+numbers, and never "instant" or "zero-copy".
+
+The tone is Jake's: a blunt claim, then a short second sentence that turns it.
+The joke may exaggerate; the facts and numbers may not. Credit contributors for
+their work, and do not name them without the link showing it.
 

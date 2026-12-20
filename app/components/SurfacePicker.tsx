@@ -133,7 +133,7 @@ const surfaces: Surface[] = [
         `git clone --branch v${product.sdkVersion} https://github.com/argon-lab/argon-agents.git`,
         "cd argon-agents",
         install.python,
-        "ARGON_API_URL=http://127.0.0.1:1818 python examples/two_agent_review.py",
+        "ARGON_API_URL=http://127.0.0.1:1818 ARGON_API_TOKEN='' python examples/two_agent_review.py",
       ],
       recvLabel: "What it asserts",
       recv: [
