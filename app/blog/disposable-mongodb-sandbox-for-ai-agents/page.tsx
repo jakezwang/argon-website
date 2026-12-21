@@ -252,10 +252,10 @@ python mcp_ttl.py --output-dir ttl-proof`}</code>
       <p>
         Update, November 20, 2026. From Argon 2.10.0,{" "}
         <code>argon sandbox create --credential</code> issues a MongoDB user
-        that can read and write only the sandbox&apos;s database. Discarding the
-        sandbox, or the sweep after its TTL, revokes that user, and a connection
-        already open is refused on its next write. Until a sweep runs, an
-        expired sandbox&apos;s credential still works.
+        that can read and write only the sandbox&apos;s database. When Argon
+        removes the sandbox, it revokes that user. An open connection then fails
+        on its next write. If a sweep skips an expired sandbox, its credential
+        can still work.
       </p>
 
       <h2>Reproducible evals with pins</h2>

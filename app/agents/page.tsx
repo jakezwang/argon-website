@@ -287,7 +287,8 @@ print("Review this plan:", plan["id"])
             you do not trust, create the sandbox with <code>--credential</code>,
             or pass <code>credential=True</code> to the Python SDK: its
             connection string then carries a MongoDB user that can reach only
-            that sandbox&apos;s database, and discard or the sweep revokes it.
+            that sandbox&apos;s database. Argon revokes this user when it
+            removes the sandbox. Check the sweep report for skipped sandboxes.
             See the{" "}
             <a
               className="prose-link"
