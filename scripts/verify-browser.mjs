@@ -324,6 +324,19 @@ try {
       .locator('script[type="application/ld+json"]')
       .allTextContents();
     const searchable = [content, ...schemas].join("\n");
+    if (route === "/cli") {
+      const sandbox = await page.locator("#sandboxes").innerText();
+      assert.match(sandbox, /sandbox sweep\s+-p <project> -o json/);
+      assert.match(sandbox, /reaped.*skipped/i);
+    }
+    if (route === "/faq") {
+      assert.match(schemas.join("\n"), /skipped.*(?:pins|child branches)/i);
+    }
+    assert.doesNotMatch(
+      searchable,
+      /sweep discards every expired sandbox|the next sweep after it expires removes|until a sweep runs/i,
+      `${route}: expiry does not guarantee removal`,
+    );
     assert.doesNotMatch(
       searchable,
       /placeholder Terms|replace this content|milliseconds at any data size|any change (?:an agent made is|reversible)|GC and reset can never touch|instant, isolated copy/i,
@@ -530,6 +543,7 @@ try {
   );
   assert.doesNotMatch(llms, /pip install "argon-agents\[langgraph\]"/);
 
+  assert.match(llms, /pin .*child branch.*skipped/i);
   assert.ok(llms.includes("Hosted console: paused"));
   assert.ok(llms.includes("https://argonlabs.tech/demo"));
   assert.ok(!llms.includes("https://console.argonlabs.tech"));

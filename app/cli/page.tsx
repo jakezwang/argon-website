@@ -29,8 +29,8 @@ argon sandbox create -p <project> --ttl 1h --credential
 argon sandbox list    -p <project>
 argon sandbox keep    -p <project> -b <sandbox>
 argon sandbox discard -p <project> -b <sandbox>
-argon sandbox sweep   -p <project>`,
-    note: "--watch captures the sandbox's writes in the foreground until you stop it. --credential gives the sandbox its own MongoDB user, limited to its database and revoked with it. keep removes the TTL; sweep discards every expired sandbox.",
+argon sandbox sweep   -p <project> -o json`,
+    note: "--watch captures the sandbox's writes in the foreground until you stop it. --credential gives the sandbox its own MongoDB user, limited to its database and revoked with it. Use keep to remove the TTL or sweep to clean up expired sandboxes. Check reaped for removals and skipped for blockers such as a pin or an active child branch. Review those dependencies before retrying, then run argon sandbox list to confirm what remains.",
   },
   {
     id: "review",

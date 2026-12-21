@@ -47,7 +47,7 @@ const faq = [
   },
   {
     q: "How do I clean up MongoDB sandboxes with a TTL, and who runs capture?",
-    a: "Every sandbox has a time to live, one hour by default, set with --ttl. The next sweep after it expires removes the sandbox; a running MCP server or REST service sweeps and captures for you, and with the CLI alone you run argon watch and schedule argon sandbox sweep. argon sandbox discard removes a sandbox at once, and argon sandbox keep removes its TTL. A TTL does not stop the agent process.",
+    a: "A sandbox becomes eligible for cleanup after one hour by default, or after the interval you set with --ttl. A running MCP server or REST service handles capture and sweeps, while CLI users run argon watch and schedule argon sandbox sweep. Check skipped in the sweep report for pins or active child branches that blocked cleanup, and stop the agent process separately.",
     href: "/cli#sandboxes",
     label: "Sandbox commands",
   },
@@ -89,7 +89,7 @@ const faq = [
   },
   {
     q: "Can I limit what an agent's database connection can reach?",
-    a: "Yes. Create the sandbox with argon sandbox create --credential, or credential=True in the Python SDK. Its connection string then carries a MongoDB user that can read and write only that sandbox's database, and discarding or sweeping the sandbox revokes the user.",
+    a: "Yes. Create the sandbox with argon sandbox create --credential, or credential=True in the Python SDK. The MongoDB user can read and write only that sandbox's database and loses access when Argon removes the sandbox.",
     href: "/cli#sandboxes",
     label: "Sandbox commands",
   },

@@ -38,7 +38,7 @@ export const mcpTools: ReadonlyArray<
 export const sourceTesting =
   "Importing, following and write-back are tested with MongoDB 6.0, 7.0 and 8.0, with access control and TLS, across primary elections, and on MongoDB Atlas including free M0 and dedicated replica-set M10 sources. The engine is also tested on Atlas M0. Sharded sources are unsupported. Atlas Flex, Atlas failover while following, the console on Atlas and the engine on dedicated Atlas tiers remain untested.";
 export const sandboxCredential =
-  "argon sandbox create --credential gives the sandbox its own MongoDB user that can read and write only the sandbox's database; discarding the sandbox, or the sweep after its TTL, revokes it. Argon refuses the flag when the engine's own connection is not authenticated, or when the engine runs on MongoDB Atlas. Without --credential the connection string carries the engine's own MongoDB credentials.";
+  "argon sandbox create --credential gives the sandbox its own MongoDB user that can read and write only the sandbox's database. Argon revokes that user when it removes the sandbox. Expiry alone does not revoke access. Argon refuses the flag when the engine's own connection is not authenticated, or when the engine runs on MongoDB Atlas. Without --credential the connection string carries the engine's own MongoDB credentials.";
 export const mergeCheck =
   "Before approval, you can run argon merge check <plan-id> to see whether an insert or replacement would use a unique key another source document keeps or two documents in the plan would share a key.";
 export const mergeCheckLimits =
@@ -74,8 +74,8 @@ export const capabilities = [
   ],
   [
     "Sandbox lifecycle",
-    `Reaching its TTL makes a sandbox eligible for cleanup on the next successful sweep. A running REST service or MCP server manages capture and sweeps; with the CLI alone, run argon watch and schedule argon sandbox sweep. A TTL does not stop agent processes. ${sandboxCredential}`,
-    "A TTL schedules cleanup. It does not stop the agent.",
+    `When the TTL expires, the sandbox becomes eligible for cleanup. A pin on the sandbox or an active child branch can block removal. Check the skipped entries in the sweep report before assuming cleanup succeeded. A running REST service or MCP server handles capture and sweeps. With the CLI alone, run argon watch and schedule argon sandbox sweep. Manage the agent process separately. ${sandboxCredential}`,
+    "A TTL sets when cleanup can start. It does not stop the agent.",
   ],
   [
     "Importing and following",
@@ -117,7 +117,7 @@ export const features = [
       "Creating a branch copies no documents. A branch is a pointer into shared history.",
       "Checkout builds the physical database and prints its connection string.",
       "Checkout also builds the collection's secondary indexes, so unique constraints hold as on the source.",
-      "Past its TTL, a sandbox is removed by the next sweep.",
+      "After the TTL expires, check the sweep report to see whether Argon removed the sandbox.",
     ],
     limit:
       "A TTL index is built without its expiry, and an index the data violates is skipped and reported.",
@@ -418,7 +418,10 @@ export const terms = [
     "The saved result of a merge preview. Applying it by ID is what changes the target branch.",
   ],
   ["Pin", "A named, immutable reference to a captured branch state."],
-  ["Sweep", "The cleanup pass that removes sandboxes past their TTL."],
+  [
+    "Sweep",
+    "A cleanup pass that reports which expired sandboxes it removed and which it skipped.",
+  ],
 ] as const;
 
 export const reviewSteps = [

@@ -48,7 +48,7 @@ const faq = [
   },
   {
     q: "What happens to the credential when the sandbox is discarded?",
-    a: "Argon drops the user before it drops the database. In our run a connection that was already open failed its next write with \"requires authentication\", and a new connection failed to authenticate. An expired sandbox's credential stays valid until a sweep runs; the REST and MCP servers sweep every minute.",
+    a: "Argon drops the user before it drops the database. In our run a connection that was already open failed its next write with \"requires authentication\", and a new connection failed to authenticate. An expired sandbox's credential can still work if a sweep skips it. The REST and MCP servers sweep every minute.",
   },
   {
     q: "How much slower is a sandbox with indexes?",
@@ -232,7 +232,7 @@ MongoServerError: Authentication failed.`}</code>
         </li>
         <li>
           <strong>Expiry alone revokes nothing.</strong> An expired
-          sandbox&apos;s credential keeps working until a sweep runs. The REST
+          sandbox&apos;s credential can still work if a sweep skips it. The REST
           and MCP servers sweep every minute; with the CLI alone, schedule{" "}
           <code>argon sandbox sweep</code>.
         </li>
@@ -375,7 +375,7 @@ Note: index createdAt_1 on orders was built without its TTL expiry`}</code>
         </li>
         <li>
           A sandbox credential needs a deployment that enforces authentication.
-          It stays valid after expiry until a sweep runs.
+          It can still work after expiry if the sweep skips the sandbox.
         </li>
         <li>
           Checkout copies the data, so readiness grows with the database. Index
