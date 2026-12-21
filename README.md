@@ -44,9 +44,11 @@ all three palettes; re-check when a token changes.
 
 The Contributors section of `/about` thanks people outside the team. It renders
 `app/contributors.json`, which `npm run sync:contributors` builds from the
-merged pull requests of the public Argon repositories. Each person is shown
-once, with their name, GitHub login and avatar, earliest contributor first;
-what they changed is in the engine's release notes. Avatars are copied into `public/contributors/` because the
+merged pull requests of the public engine, Python SDK, benchmarks, Homebrew
+tap and this website. Each person appears once, with their name, GitHub login
+and avatar. Their first merge across these repositories determines their
+place in the list, earliest first. Avatars are copied into
+`public/contributors/` because the
 Content-Security-Policy only allows images from this origin. Maintainers and
 automated accounts are excluded by the lists at the top of
 `scripts/sync-contributors.mjs`.
