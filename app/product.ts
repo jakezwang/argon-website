@@ -456,5 +456,4 @@ export const limits = {
   attribution: capabilities[2][1],
   undo: capabilities[3][1],
   retention: capabilities[4][1],
-  lifecycle: capabilities[5][1],
 };
