@@ -329,12 +329,18 @@ try {
       assert.match(sandbox, /sandbox sweep\s+-p <project> -o json/);
       assert.match(sandbox, /reaped.*skipped/i);
     }
+    if (route === "/blog/mongodb-mcp-server-versioned-sandboxes") {
+      const link = page.locator('a[href="/features#capabilities"]').filter({
+        hasText: /cleanup/i,
+      });
+      assert.ok(await link.isVisible(), "MCP cleanup links to current limits");
+    }
     if (route === "/faq") {
       assert.match(schemas.join("\n"), /skipped.*(?:pins|child branches)/i);
     }
     assert.doesNotMatch(
       searchable,
-      /sweep discards every expired sandbox|the next sweep after it expires removes|until a sweep runs/i,
+      /sweep discards every expired sandbox|the next sweep after it expires removes|until a sweep runs|discarded or swept/i,
       `${route}: expiry does not guarantee removal`,
     );
     assert.doesNotMatch(

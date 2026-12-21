@@ -12,9 +12,9 @@ export default function LaterReleasesNote() {
         and 2.12.0 adds{" "}
         <a href="/blog/mongodb-atlas-sandbox-review-write-back">MongoDB Atlas as a source</a>, including the free tier. Correction, November 30, 2026: sharded sources
         are unsupported; see the <a href="/features#capabilities">current source coverage</a>. <code>argon sandbox create --credential</code> gives
-        a sandbox its own MongoDB user, revoked when the sandbox is discarded or
-        swept; it needs an authenticated engine connection and is refused when
-        the engine runs on Atlas. From 2.11.0 a sandbox builds the source&apos;s
+        a sandbox its own MongoDB user until Argon removes the sandbox.
+        The flag requires an authenticated engine connection and cannot be
+        used when the engine runs on Atlas. From 2.11.0 a sandbox builds the source&apos;s
         secondary indexes, so its unique constraints hold as on the source;
         indexes are not versioned, and a merge does not carry index changes. The
         rest of this post describes the release it names.

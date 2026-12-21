@@ -140,7 +140,11 @@ export default function Page() {
         retained-history queries.
       </p>
       <p>
-        {limits.lifecycle} {limits.attribution}
+        Keep the MCP server running while it captures writes and checks for
+        expired sandboxes. If a sandbox remains after expiry, check the{" "}
+        <a href="/features#capabilities">cleanup and credential limits</a>{" "}
+        before assuming access has ended. Give each writer its
+        own sandbox to tell their changes apart.
       </p>
 
       <h2>Connect a local deployment</h2>
