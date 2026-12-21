@@ -21,6 +21,7 @@ const REPOSITORIES = [
   "argon-lab/argon-agents",
   "argon-lab/benchmarks",
   "argon-lab/homebrew-tap",
+  "jakezwang/argon-website",
 ];
 // Maintainers are shown under Team, not thanked as outside contributors.
 const MAINTAINERS = ["jakezwang"];
