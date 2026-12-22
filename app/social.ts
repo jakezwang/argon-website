@@ -31,4 +31,12 @@ export const announcements: Announcement[] = [
     url: "https://github.com/argon-lab/argon/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-12-07..2026-12-13",
     source: "https://github.com/argon-lab/argon/pull/263",
   },
+  {
+    id: "weekly/2026-12-22",
+    date: "2026-12-22",
+    kind: "weekly",
+    text: "We asked Argon for a temporary MongoDB sandbox lasting 99,999,999,999 minutes. It said yes and set the expiry to 2319.\n\nA contributor has now capped it at one year. It's a sandbox, not a mortgage. Merged, not released yet.",
+    url: "https://github.com/argon-lab/argon/pull/316",
+    source: "https://github.com/argon-lab/argon/issues/272",
+  },
 ];
