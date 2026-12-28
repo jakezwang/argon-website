@@ -324,6 +324,17 @@ try {
       .locator('script[type="application/ld+json"]')
       .allTextContents();
     const searchable = [content, ...schemas].join("\n");
+    if (route === "/agents") {
+      const rest = await page.locator("#rest").innerText();
+      const body = await page.locator("#rest code.language-json").innerText();
+      assert.deepEqual(JSON.parse(body), {
+        credential: true,
+        ttl_minutes: 30,
+        actor: "agent:rest-example",
+      });
+      assert.match(rest, /credentials \(plural\)/);
+      assert.match(rest, /API token/);
+    }
     if (route === "/cli") {
       const sandbox = await page.locator("#sandboxes").innerText();
       assert.match(sandbox, /sandbox sweep\s+-p <project> -o json/);

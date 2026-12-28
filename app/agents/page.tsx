@@ -377,7 +377,10 @@ graph = builder.compile(checkpointer=saver)
   -H 'Content-Type: application/json' \\
   -d '{"name":"rest-agent"}'`}
           />
-          <p>Then create a sandbox for a run:</p>
+          <p>
+            Use this example only in a trusted local test environment. By
+            default, the returned MongoDB URI uses the engine&apos;s access.
+          </p>
           <CodeBlock
             label="Create a sandbox over REST"
             language="bash"
@@ -389,13 +392,30 @@ graph = builder.compile(checkpointer=saver)
           <p>
             <span className="text-brand-text">Expected:</span> JSON with{" "}
             <code>branch</code>, <code>connection_string</code> and{" "}
-            <code>expires_at</code>. Pass that connection string to your MongoDB
-            driver. If the project already exists, skip the first request.
+            <code>expires_at</code>. If the project already exists, skip the
+            first request.
           </p>
           <p>
-            For a protected deployment, add{" "}
-            <code>-H "Authorization: Bearer $ARGON_API_TOKEN"</code> to your
-            requests.
+            To restrict a worker to its sandbox database, replace the JSON
+            after <code>-d</code> in the sandbox request with the body below.
+            This requires an{" "}
+            <a className="prose-link" href="/features#capabilities">
+              authenticated engine that can create users
+            </a>
+            . Check the spelling before sending it. The REST API ignores{" "}
+            <code>credentials</code> (plural), so a successful response alone
+            does not confirm that you got a restricted user.
+          </p>
+          <CodeBlock
+            label="Request a sandbox-scoped MongoDB user"
+            language="json"
+            code={`{"credential":true,"ttl_minutes":30,"actor":"agent:rest-example"}`}
+          />
+          <p>
+            If the console requires an API token, add{" "}
+            <code>-H "Authorization: Bearer $ARGON_API_TOKEN"</code> to both
+            requests. This token controls HTTP access. MongoDB enforces the
+            permissions of the user in the connection string.
           </p>
           <div
             id="security"
