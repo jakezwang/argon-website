@@ -29,7 +29,7 @@ export const metadata = {
 const faq = [
   {
     q: "What is an MCP server for MongoDB?",
-    a: "An MCP (Model Context Protocol) server exposes tools an AI agent can call. Argon’s 14 MCP tools manage sandboxes, branch connections, diffs, merge plans, undo, snapshots, and pins. Data reads and writes use the returned MongoDB connection; retained-history queries are available through Argon’s CLI and REST API.",
+    a: "An MCP (Model Context Protocol) server exposes tools an AI agent can call. Argon’s 16 MCP tools list projects, manage sandboxes, branch connections, diffs, merge plans, undo, snapshots, and pins, and read a collection as it was at an earlier position. Reads and writes of current data use the returned MongoDB connection.",
   },
   {
     q: "How is Argon’s MCP server different from a standard MongoDB MCP server?",
@@ -54,7 +54,7 @@ export default function Page() {
     <ArticleLayout post={post} faq={faq}>
       <p>
         MongoDB sandboxes give an agent a separate database for its writes.{" "}
-        <a href="https://github.com/argon-lab/argon">Argon</a> exposes 14 tools
+        <a href="https://github.com/argon-lab/argon">Argon</a> exposes 16 tools
         through the Model Context Protocol (MCP) to manage sandboxes,
         connections, document diffs, merge plans, undo, snapshots, and pins.
         Deployment, credentials, and enabled tools determine what the agent can
@@ -135,9 +135,10 @@ export default function Page() {
         >
           released MCP tool definitions
         </a>{" "}
-        do not include a general document-query or time-travel-query tool. Use a
-        driver for document operations and the CLI or REST API for
-        retained-history queries.
+        do not include a general query tool for current data: use a driver with
+        the sandbox connection. From Argon 2.14.0,{" "}
+        <code>argon_time_travel_query</code> reads a collection as it was at an
+        earlier position in the branch&apos;s retained history.
       </p>
       <p>
         Keep the MCP server running while it captures writes and checks for

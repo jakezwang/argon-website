@@ -39,7 +39,7 @@ const faq = [
   },
   {
     q: "What is an MCP server for MongoDB?",
-    a: "Model Context Protocol (MCP) is a standard way to expose tools to AI agents. Argon ships 13 MCP tools for sandboxes, branch connections, diffs, merge plans, undo, snapshots, and pins. Document reads and writes use the returned MongoDB connection through a driver; retained-history queries use Argon’s CLI or REST API.",
+    a: "Model Context Protocol (MCP) is a standard way to expose tools to AI agents. Argon ships 16 MCP tools for projects, sandboxes, branch connections, diffs, merge plans, undo, snapshots, pins, and reads of earlier states. Reads and writes of current data use the returned MongoDB connection through a driver.",
   },
   {
     q: "How do I make agent evaluations reproducible?",
@@ -190,10 +190,12 @@ ${cli.sweep}`}</code>
         With standalone CLI commands, schedule <code>argon sandbox sweep</code>{" "}
         for the project and inspect both <code>reaped</code> and{" "}
         <code>skipped</code> in its JSON output. A TTL value alone does not run
-        the cleanup process. A branch with dependent children can be skipped;
-        deletion errors can also delay cleanup. Finish any review or export
-        before expiry, or remove the TTL with <code>argon sandbox keep</code>{" "}
-        before the cleanup pass if you need to retain the branch.
+        the cleanup process. A pinned sandbox is skipped. From Argon 2.14.0, an
+        expired sandbox with child branches loses its database and credential,
+        and only the branch record its children need stays. Deletion errors can
+        also delay cleanup. Finish any review or export before expiry, or remove
+        the TTL with <code>argon sandbox keep</code> before the cleanup pass if
+        you need to retain the branch.
       </p>
 
       <h3 id="ttl-experiment">Try expiry, shutdown, and restart locally</h3>

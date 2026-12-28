@@ -47,7 +47,7 @@ const faq = [
   },
   {
     q: "How do I clean up MongoDB sandboxes with a TTL, and who runs capture?",
-    a: "A sandbox becomes eligible for cleanup after one hour by default, or after the interval you set with --ttl. A running MCP server or REST service handles capture and sweeps, while CLI users run argon watch and schedule argon sandbox sweep. Check skipped in the sweep report for pins or active child branches that blocked cleanup, and stop the agent process separately.",
+    a: "A sandbox becomes eligible for cleanup after one hour by default, or after the interval you set with --ttl. A running MCP server or REST service handles capture and sweeps, while CLI users run argon watch and schedule argon sandbox sweep. Check skipped in the sweep report: a pin blocks cleanup, and a sandbox with child branches loses its database but keeps its branch record. Then stop the agent process separately.",
     href: "/cli#sandboxes",
     label: "Sandbox commands",
   },
