@@ -196,6 +196,14 @@ export default function CliPage() {
                   language="bash"
                   code={group.code}
                 />
+                {group.id === "sandboxes" && (
+                  <p className="max-w-2xl">
+                    Check the project and the name returned by sandbox create.{" "}
+                    <Link className="prose-link" href="/features#capabilities">
+                      Sandbox discard can also delete an ordinary branch.
+                    </Link>
+                  </p>
+                )}
                 {group.note && (
                   <p className="max-w-2xl text-brand-text-darker">
                     {group.note}

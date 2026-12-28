@@ -332,13 +332,19 @@ try {
         ttl_minutes: 30,
         actor: "agent:rest-example",
       });
-      assert.match(rest, /credentials \(plural\)/);
+      assert.match(rest, /credentials \(plural\) with HTTP 400/);
       assert.match(rest, /API token/);
     }
     if (route === "/cli") {
       const sandbox = await page.locator("#sandboxes").innerText();
       assert.match(sandbox, /sandbox sweep\s+-p <project> -o json/);
       assert.match(sandbox, /reaped.*skipped/i);
+      assert.match(sandbox, /discard can also delete an ordinary branch/i);
+      assert.ok(await page.locator('#sandboxes a[href="/features#capabilities"]').isVisible());
+    }
+    if (route === "/features") {
+      const limits = await page.locator("#capabilities").textContent();
+      assert.match(limits, /CLI and REST discard operations accept ordinary branch names/);
     }
     if (route === "/blog/mongodb-mcp-server-versioned-sandboxes") {
       const link = page.locator('a[href="/features#capabilities"]').filter({

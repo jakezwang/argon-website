@@ -402,9 +402,9 @@ graph = builder.compile(checkpointer=saver)
             <a className="prose-link" href="/features#capabilities">
               authenticated engine that can create users
             </a>
-            . Check the spelling before sending it. The REST API ignores{" "}
-            <code>credentials</code> (plural), so a successful response alone
-            does not confirm that you got a restricted user.
+            . Use the singular <code>credential</code>. The API rejects{" "}
+            <code>credentials</code> (plural) with HTTP 400. Omitting the field
+            uses the engine’s MongoDB credentials.
           </p>
           <CodeBlock
             label="Request a sandbox-scoped MongoDB user"
