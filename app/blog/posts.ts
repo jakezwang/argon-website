@@ -33,7 +33,7 @@ export const posts: Post[] = [
     description:
       "An agent's change was approved and merged, then other writes landed. argon undo --merge reverts that one merge and skips documents changed since. A run on Argon 2.13.2, with its limits.",
     date: "2026-12-02",
-    updated: "2026-12-02",
+    updated: "2026-12-28",
     tags: ["MongoDB", "AI Agents", "Undo"],
     readingMinutes: 8,
     x: "On Argon 2.13.2: merge an AI agent's bad change into MongoDB, then let orders and a second agent's merge land on top.\n\nUndo everything since: 14 documents reverted.\n\nUndo just that merge: 6 reverted, the 7th left alone because an order had changed it.",
@@ -147,7 +147,7 @@ export const posts: Post[] = [
     description:
       "Use Argon’s MCP server to create MongoDB sandboxes, review merges, undo changes, and pin a starting state. Learn which tools manage branches and how drivers access the data.",
     date: "2026-07-08",
-    updated: "2026-12-12",
+    updated: "2026-12-28",
     tags: ["MCP", "AI Agents", "MongoDB"],
     readingMinutes: 7,
   },
@@ -188,7 +188,7 @@ export const posts: Post[] = [
     description:
       "Give each AI agent a MongoDB sandbox with Argon. Learn branch-per-agent isolation, dataset pins, TTL cleanup, and the capture requirements for undo.",
     date: "2026-07-08",
-    updated: "2026-11-21",
+    updated: "2026-12-28",
     tags: ["AI Agents", "MCP", "MongoDB"],
     readingMinutes: 9,
   },

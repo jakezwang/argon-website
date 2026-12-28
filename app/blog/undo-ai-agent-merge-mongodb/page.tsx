@@ -435,9 +435,9 @@ Merging pricing-agent → main
           position and are undone by LSN range.
         </li>
         <li>
-          <strong>CLI and REST only.</strong> The MCP tool{" "}
-          <code>argon_undo</code> takes an LSN range and an actor, not a plan
-          ID.
+          <strong>MCP needs Argon 2.14.0.</strong> From that release the MCP
+          tool <code>argon_undo</code> accepts a <code>merge_plan_id</code>. In
+          the 2.13 releases it takes only an LSN range and an actor.
         </li>
         <li>
           <strong>What this run did not test:</strong> a merge into a branch

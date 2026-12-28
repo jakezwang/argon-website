@@ -27,10 +27,11 @@ const groups: {
 argon sandbox create -p <project> --ttl 1h --watch --actor agent:run-1
 argon sandbox create -p <project> --ttl 1h --credential
 argon sandbox list    -p <project>
+argon sandbox extend  -p <project> -b <sandbox> --ttl 2h
 argon sandbox keep    -p <project> -b <sandbox>
 argon sandbox discard -p <project> -b <sandbox>
 argon sandbox sweep   -p <project> -o json`,
-    note: "--watch captures the sandbox's writes in the foreground until you stop it. --credential gives the sandbox its own MongoDB user, limited to its database and revoked with it. Use keep to remove the TTL or sweep to clean up expired sandboxes. Check reaped for removals and skipped for blockers such as a pin or an active child branch. Review those dependencies before retrying, then run argon sandbox list to confirm what remains.",
+    note: "--watch captures the sandbox's writes in the foreground until you stop it. --credential gives the sandbox its own MongoDB user, limited to its database and revoked with it. Use extend to set a new expiry, keep to remove the TTL, or sweep to clean up expired sandboxes. Check reaped for removals and skipped for the rest, with the reason: a pin blocks cleanup, and a sandbox with child branches loses its database but keeps its branch record. Then run argon sandbox list to confirm what remains.",
   },
   {
     id: "review",
@@ -63,8 +64,9 @@ argon branches create <branch> -p <project>
 argon checkout -p <project> -b <branch>
 argon collections prepare <collection> -p <project> -b <branch>
 argon watch    -p <project> -b <branch> --actor <label>
-argon release  -p <project> -b <branch>`,
-    note: "Creating a branch writes metadata only. checkout materializes the data and prints a connection string; watch records writes made through it.",
+argon release  -p <project> -b <branch>
+argon projects delete <project> --yes`,
+    note: "Creating a branch writes metadata only. checkout materializes the data and prints a connection string; watch records writes made through it. projects delete is refused, and names what is in the way, while the project has a checked-out branch, a sandbox, a followed source or a pin.",
   },
   {
     id: "source",
@@ -86,12 +88,13 @@ argon merge apply <plan-id> --write-back --approve <approval_digest>`,
     lead: "Read an earlier state, revert a range of changes, or rewind a branch.",
     code: `argon time-travel info  -p <project> -b <branch>
 argon time-travel query -p <project> -b <branch> --lsn <lsn>
+argon time-travel query -p <project> -b <branch> -c <collection> --limit 100
 argon undo -p <project> -b <branch> --from-lsn <lsn> --actor <label> --dry-run
 argon undo --merge <plan-id> --dry-run
 argon restore preview -p <project> -b <branch> --time <rfc3339>
 argon restore reset   -p <project> -b <branch> --time <rfc3339> --backup <name>
 argon restore branch  -p <project> -b <branch> --lsn <lsn> --as <new-branch>`,
-    note: "History is available within the retention window and where capture was complete. Undo appends new entries; it never rewrites history.",
+    note: "History is available within the retention window and where capture was complete. A query returns up to 500 documents per call; use --skip for more. Undo appends new entries; it never rewrites history.",
   },
   {
     id: "servers",

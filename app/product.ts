@@ -23,6 +23,8 @@ export const mcpTools: ReadonlyArray<
   ["argon_sandbox_discard", "destructive"],
   ["argon_sandbox_keep"],
   ["argon_sandbox_extend"],
+  ["argon_project_list", "read-only"],
+  ["argon_time_travel_query", "read-only"],
   ["argon_branch_list", "read-only"],
   ["argon_connect"],
   ["argon_diff", "read-only"],
@@ -74,7 +76,7 @@ export const capabilities = [
   ],
   [
     "Sandbox lifecycle",
-    `When the TTL expires, the sandbox becomes eligible for cleanup. A pin on the sandbox or an active child branch can block removal. Check the skipped entries in the sweep report before assuming cleanup succeeded. A running REST service or MCP server handles capture and sweeps. With the CLI alone, run argon watch and schedule argon sandbox sweep. Manage the agent process separately. ${sandboxCredential}`,
+    `When the TTL expires, the sandbox becomes eligible for cleanup. A pin on the sandbox blocks cleanup. If the sandbox has a child branch, cleanup removes its database and credential but keeps the branch record its children need. Check the skipped entries in the sweep report before assuming cleanup succeeded. A running REST service or MCP server handles capture and sweeps. With the CLI alone, run argon watch and schedule argon sandbox sweep. Manage the agent process separately. ${sandboxCredential}`,
     "A TTL sets when cleanup can start. It does not stop the agent.",
   ],
   [
