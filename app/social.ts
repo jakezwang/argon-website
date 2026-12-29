@@ -39,4 +39,12 @@ export const announcements: Announcement[] = [
     url: "https://github.com/argon-lab/argon/pull/316",
     source: "https://github.com/argon-lab/argon/issues/272",
   },
+  {
+    id: "weekly/2026-12-29",
+    date: "2026-12-29",
+    kind: "weekly",
+    text: "One typo could turn a rehearsal into the real thing.\n\nIn Argon up to 2.13.3, an AI agent that misspelled dry_run while previewing an undo over MCP ran the undo. 2.14.0 refuses arguments it doesn't know. Please upgrade before your agent types again.",
+    url: "https://github.com/argon-lab/argon/releases/tag/v2.14.0",
+    source: "https://github.com/argon-lab/argon/pull/352",
+  },
 ];
