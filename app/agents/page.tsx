@@ -329,7 +329,10 @@ graph = builder.compile(checkpointer=saver)
               <p>
                 The graph&apos;s checkpoints now live on that sandbox. LangGraph
                 rewinds steps within a thread; Argon can fork the whole
-                checkpoint store for another run.{" "}
+                checkpoint store for another run. To give the graph a MongoDB
+                user that reaches only this sandbox, add{" "}
+                <code>credential=True</code>, which needs SDK 0.6.0 and an
+                authenticated engine.{" "}
                 <a
                   className="prose-link"
                   href={`https://github.com/argon-lab/argon-agents/tree/v${product.sdkVersion}#langgraph`}
