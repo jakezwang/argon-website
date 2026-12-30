@@ -138,6 +138,10 @@ Merging trial → main
         up before changing the prompt. This experiment measures database
         state. It makes no prediction about a model’s decisions.
       </p>
+      <p>
+        If the order lives in a file referenced by a run, check the file too.
+        See <a href="/blog/verify-mlflow-artifacts-mongodb-sandboxes">how to verify MLflow artifacts across MongoDB sandboxes</a>.
+      </p>
       <h2>What if the source keeps changing?</h2>
       <p>
         A field check can catch a stale order while missing a change in a
