@@ -17,6 +17,17 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "verify-mlflow-artifacts-mongodb-sandboxes",
+    title: "How to Verify MLflow Artifacts in MongoDB Sandboxes",
+    description:
+      "Two MongoDB sandboxes can point to one MLflow artifact. Run a local test that catches a wrong database, a missing file and a same-size replacement.",
+    date: "2026-12-30",
+    updated: "2026-12-30",
+    tags: ["MongoDB", "MLflow", "Testing"],
+    readingMinutes: 4,
+    x: false,
+  },
+  {
     slug: "verify-mongodb-restore-before-agent-tests",
     title: "How to Verify a MongoDB Restore Before Running Agent Tests",
     description:
