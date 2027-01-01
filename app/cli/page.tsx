@@ -66,7 +66,7 @@ argon collections prepare <collection> -p <project> -b <branch>
 argon watch    -p <project> -b <branch> --actor <label>
 argon release  -p <project> -b <branch>
 argon projects delete <project> --yes`,
-    note: "Creating a branch writes metadata only. checkout materializes the data and prints a connection string; watch records writes made through it. projects delete is refused, and names what is in the way, while the project has a checked-out branch, a sandbox, a followed source or a pin.",
+    note: "--source-quiesced makes a one-time copy of a database nobody is writing to. Import again if a release before 2.15.0 made the copy: it did not keep the field order of documents. Creating a branch writes metadata only. checkout materializes the data and prints a connection string; watch records writes made through it. projects delete is refused, and names what is in the way, while the project has a checked-out branch, a sandbox, a followed source or a pin.",
   },
   {
     id: "source",
@@ -88,6 +88,7 @@ argon merge apply <plan-id> --write-back --approve <approval_digest>`,
     lead: "Read an earlier state, revert a range of changes, or rewind a branch.",
     code: `argon time-travel info  -p <project> -b <branch>
 argon time-travel query -p <project> -b <branch> --lsn <lsn>
+argon time-travel query -p <project> -b <branch> --time <rfc3339>
 argon time-travel query -p <project> -b <branch> -c <collection> --limit 100
 argon undo -p <project> -b <branch> --from-lsn <lsn> --actor <label> --dry-run
 argon undo --merge <plan-id> --dry-run
@@ -198,9 +199,9 @@ export default function CliPage() {
                 />
                 {group.id === "sandboxes" && (
                   <p className="max-w-2xl">
-                    Check the project and the name returned by sandbox create.{" "}
+                    Discard refuses a branch that was never a sandbox.{" "}
                     <Link className="prose-link" href="/features#capabilities">
-                      Sandbox discard can also delete an ordinary branch.
+                      Releases before 2.15.0 deleted it.
                     </Link>
                   </p>
                 )}

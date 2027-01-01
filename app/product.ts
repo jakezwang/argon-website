@@ -81,12 +81,12 @@ export const capabilities = [
   ],
   [
     "Manual cleanup",
-    "The CLI and REST discard operations accept ordinary branch names. Store the project and branch returned at creation together. Pass that pair to discard only when the run is over. Keep long-lived branches out of automated cleanup lists.",
-    "Discard can delete a branch that was never a sandbox.",
+    "Discard refuses a branch that was never a sandbox, in the CLI, REST and MCP. It still discards a sandbox you kept. Releases before 2.15.0 deleted any branch except main, so upgrade before you automate cleanup. A sandbox kept by such a release without a credential is refused too: delete it with argon branches delete.",
+    "Discard only deletes sandboxes.",
   ],
   [
     "Importing and following",
-    `argon import database --online copies a replica-set database while it is being written, and argon source follow keeps main current with it, ten to twenty seconds behind on an idle source. Index definitions are followed for checkouts; validators are not. Write-back is a CLI step that needs the approval digest of the plan you reviewed. A one-field change keeps the other fields in source order; programmatic writes and undo can store fields in name order. ${sourceTesting}`,
+    `argon import database --online copies a replica-set database while it is being written, and argon source follow keeps main current with it, ten to twenty seconds behind on an idle source. A one-time import with --source-quiesced copies a database nobody is writing to. Import again if a release before 2.15.0 made the copy: it did not keep the field order of documents. Index definitions are followed for checkouts; validators are not. Write-back is a CLI step that needs the approval digest of the plan you reviewed. A one-field change keeps the other fields in source order; programmatic writes and undo can store fields in name order. ${sourceTesting}`,
     "Main can follow a database in use. Write-back is a reviewed CLI step.",
   ],
   [

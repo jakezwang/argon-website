@@ -339,12 +339,12 @@ try {
       const sandbox = await page.locator("#sandboxes").innerText();
       assert.match(sandbox, /sandbox sweep\s+-p <project> -o json/);
       assert.match(sandbox, /reaped.*skipped/i);
-      assert.match(sandbox, /discard can also delete an ordinary branch/i);
+      assert.match(sandbox, /discard refuses a branch that was never a sandbox/i);
       assert.ok(await page.locator('#sandboxes a[href="/features#capabilities"]').isVisible());
     }
     if (route === "/features") {
       const limits = await page.locator("#capabilities").textContent();
-      assert.match(limits, /CLI and REST discard operations accept ordinary branch names/);
+      assert.match(limits, /Discard refuses a branch that was never a sandbox/);
     }
     if (route === "/blog/mongodb-mcp-server-versioned-sandboxes") {
       const link = page.locator('a[href="/features#capabilities"]').filter({
